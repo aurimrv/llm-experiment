@@ -87,7 +87,12 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description="Read Proteum's current alive or dead status for every mutant and write a CSV."
     )
-    parser.add_argument("--program", required=True, type=Path, help="program directory, such as programs/factorial")
+    parser.add_argument(
+        "--program",
+        required=True,
+        type=Path,
+        help="program directory, such as programs/<student>/exec-01/factorial-<model>",
+    )
     parser.add_argument("--session", required=True, help="Proteum session name")
     return parser
 

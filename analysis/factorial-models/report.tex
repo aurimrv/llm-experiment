@@ -19,7 +19,7 @@
 
 Fourteen models judged the unit mutants of \texttt{factorial.c}. Thirteen ran through Ollama and one, \texttt{nvidia/nemotron-3-ultra-550b-a55b:free}, ran through OpenRouter. The list is \texttt{scripts/slms.txt}. The repeated provider field on the Ministral 8B line is read as provider \texttt{ollama} and model \texttt{ministral-3:8b}.
 
-Each model has a directory \texttt{programs/factorial-<model>}. The equivalence CSV in \texttt{result/} supplies the model status of every mutant. The newest \texttt{FACTORIAL\_*.lst} report supplies the Proteum mutation score after that model's test set was executed. The files in \texttt{testset/} are the test cases exported from the model.
+Each model has a directory \texttt{programs/up704342/exec-01/factorial-<model>}. The equivalence CSV in \texttt{result/} supplies the model status of every mutant. The newest \texttt{FACTORIAL\_*.lst} report supplies the Proteum mutation score after that model's test set was executed. The files in \texttt{testset/} are the test cases exported from the model.
 
 The hand classification marks 19 of 242 mutants equivalent: 2, 3, 5, 100, 111, 112, 123, 131, 136, 137, 167, 193, 197, 199, 200, 202, 203, 212, 231. Two of those, 167, 212, were removed by trivial compiler equivalence before a model was asked, so the models could judge 17 hand-equivalent mutants. Thirty further mutants are anomalous and were also withheld. A suggestion is a mutant whose model status is \texttt{equivalent}. Statuses \texttt{equivalent-trivial} and \texttt{anomalous} are not model suggestions.
 
@@ -113,7 +113,7 @@ Table~\ref{tab:summary} collects the four quantities. Suggestions and the sugges
 From the repository root:
 
 \begin{verbatim}
-python3 analysis/factorial-models/analyze_models.py
+python3 analysis/factorial-models/analyze_models.py --programs programs/up704342/exec-01
 Rscript analysis/factorial-models/analyze_models.R
 cd analysis/factorial-models && pdflatex report.tex
 \end{verbatim}

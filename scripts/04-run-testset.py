@@ -229,7 +229,12 @@ def build_parser() -> argparse.ArgumentParser:
             "and write a timestamped test report."
         )
     )
-    parser.add_argument("--program", required=True, type=Path, help="program directory that holds the Proteum session")
+    parser.add_argument(
+        "--program",
+        required=True,
+        type=Path,
+        help="program directory that holds the Proteum session, such as programs/<student>/exec-01/factorial-<model>",
+    )
     parser.add_argument("--session", required=True, help="Proteum test-session name")
     parser.add_argument("--testset", required=True, type=Path, help="directory of inputN.tes and tecN.tes files")
     parser.add_argument("--first", type=int, help="first test case number to import, starting at 1")

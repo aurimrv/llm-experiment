@@ -12,8 +12,8 @@ the project .env file. The command line overrides provider, model, and
 temperature.
 
 Examples:
-  python scripts/02-ask-equivalence.py --mutants-dir programs/factorial/mutants --session FACTORIAL --last 2
-  python scripts/02-ask-equivalence.py --mutants-dir programs/factorial/mutants --session FACTORIAL --all
+  python scripts/02-ask-equivalence.py --mutants-dir programs/<student>/exec-01/factorial-<model>/mutants --session FACTORIAL --last 2
+  python scripts/02-ask-equivalence.py --mutants-dir programs/<student>/exec-01/factorial-<model>/mutants --session FACTORIAL --all
 """
 
 from __future__ import annotations
@@ -166,7 +166,7 @@ def load_settings(args: argparse.Namespace) -> Settings:
         openrouter_key=os.environ.get("OPENROUTER_API_KEY", "").strip(),
         openrouter_base=os.environ.get("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1").rstrip("/"),
         openrouter_reasoning=env_bool("OPENROUTER_REASONING", False),
-        ollama_base=os.environ.get("OLLAMA_BASE_URL", "http://127.0.0.1:11434").rstrip("/"),
+        ollama_base=os.environ.get("OLLAMA_BASE_URL", "http://host.docker.internal:11434").rstrip("/"),
         ollama_think=env_bool("OLLAMA_THINK", False),
     )
 

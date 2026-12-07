@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Compare equivalence judgments and test sets across the factorial models.
 
-Reads scripts/slms.txt, each programs/factorial-<model> directory, and the
-hand classification of equivalent mutants. Writes CSV tables, TikZ figures,
-and report.tex.
+Reads scripts/slms.txt, each factorial-<model> directory inside one execution
+(programs/<student>/exec-XX/), and the hand classification of equivalent
+mutants. Writes CSV tables, TikZ figures, and report.tex.
 """
 
 from __future__ import annotations
@@ -60,17 +60,19 @@ def slug(model: str) -> str:
     return model.replace("/", "-").replace(":", "-")
 
 
-def find_program(provider: str, model: str) -> Path:
+def find_program(programs: Path, provider: str, model: str) -> Path:
     names = [
         f"factorial-{slug(model)}",
         f"factorial-{slug(model.split('/')[-1])}",
         f"factorial-{provider}-{slug(model)}",
     ]
     for name in names:
-        path = ROOT / "programs" / name
+        path = programs / name
         if path.is_dir():
             return path
-    raise SystemExit(f"No program directory for {provider} {model}. Tried: {', '.join(names)}")
+    raise SystemExit(
+        f"No program directory for {provider} {model} under {programs}. Tried: {', '.join(names)}"
+    )
 
 
 def find_csv(program: Path, provider: str, model: str) -> Path:
@@ -377,7 +379,19 @@ def table_tex(rows: list[dict]) -> str:
     return "\n".join(lines)
 
 
-def write_report(path: Path, rows: list[dict], hand_equivalent: list[int], judged_hand: list[int], removed_hand: list[int], rho: float) -> None:
+def write_report(
+    path: Path,
+    rows: list[dict],
+    hand_equivalent: list[int],
+    judged_hand: list[int],
+    removed_hand: list[int],
+    rho: float,
+    programs: Path,
+) -> None:
+    try:
+        programs_tex = latex_escape(programs.resolve().relative_to(ROOT.resolve()).as_posix())
+    except ValueError:
+        programs_tex = latex_escape(programs.as_posix())
     by_score = sorted(rows, key=lambda row: (-row["mutation_score"], row["label"]))
     by_precision = sorted(
         [row for row in rows if not math.isnan(row["precision"])],
@@ -450,7 +464,7 @@ def write_report(path: Path, rows: list[dict], hand_equivalent: list[int], judge
 
 Fourteen models judged the unit mutants of \texttt{{factorial.c}}. Thirteen ran through Ollama and one, \texttt{{nvidia/nemotron-3-ultra-550b-a55b:free}}, ran through OpenRouter. The list is \texttt{{scripts/slms.txt}}. The repeated provider field on the Ministral 8B line is read as provider \texttt{{ollama}} and model \texttt{{ministral-3:8b}}.
 
-Each model has a directory \texttt{{programs/factorial-<model>}}. The equivalence CSV in \texttt{{result/}} supplies the model status of every mutant. The newest \texttt{{FACTORIAL\_*.lst}} report supplies the Proteum mutation score after that model's test set was executed. The files in \texttt{{testset/}} are the test cases exported from the model.
+Each model has a directory \texttt{{{programs_tex}/factorial-<model>}}. The equivalence CSV in \texttt{{result/}} supplies the model status of every mutant. The newest \texttt{{FACTORIAL\_*.lst}} report supplies the Proteum mutation score after that model's test set was executed. The files in \texttt{{testset/}} are the test cases exported from the model.
 
 The hand classification marks {len(hand_equivalent)} of 242 mutants equivalent: {", ".join(str(item) for item in hand_equivalent)}. Two of those, {", ".join(str(item) for item in removed_hand)}, were removed by trivial compiler equivalence before a model was asked, so the models could judge {len(judged_hand)} hand-equivalent mutants. Thirty further mutants are anomalous and were also withheld. A suggestion is a mutant whose model status is \texttt{{equivalent}}. Statuses \texttt{{equivalent-trivial}} and \texttt{{anomalous}} are not model suggestions.
 
@@ -544,7 +558,7 @@ Table~\ref{{tab:summary}} collects the four quantities. Suggestions and the sugg
 From the repository root:
 
 \begin{{verbatim}}
-python3 analysis/factorial-models/analyze_models.py
+python3 analysis/factorial-models/analyze_models.py --programs programs/<student>/exec-01
 Rscript analysis/factorial-models/analyze_models.R
 cd analysis/factorial-models && pdflatex report.tex
 \end{{verbatim}}
@@ -559,6 +573,12 @@ The Python script writes the CSV files in \texttt{{data/}}, the TikZ figures in 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Analyze factorial model runs.")
     parser.add_argument("--models", type=Path, default=ROOT / "scripts" / "slms.txt")
+    parser.add_argument(
+        "--programs",
+        type=Path,
+        default=ROOT / "programs" / "up704342" / "exec-01",
+        help="one execution directory, such as programs/up704342/exec-01",
+    )
     parser.add_argument(
         "--hand",
         type=Path,
@@ -576,7 +596,7 @@ def main() -> None:
     decisions = []
     tests = []
     for spec in models:
-        program = find_program(spec["provider"], spec["model"])
+        program = find_program(args.programs, spec["provider"], spec["model"])
         rows = read_csv_rows(find_csv(program, spec["provider"], spec["model"]))
         report = parse_report(latest_report(program))
         label = spec["model"].split("/")[-1]
@@ -771,7 +791,7 @@ def main() -> None:
     )
     scatter_chart(figures / "score-vs-tests.tex", summary)
     (tables / "summary.tex").write_text(table_tex(summary), encoding="utf-8")
-    write_report(OUT / "report.tex", summary, hand_equivalent, judged_hand, removed_hand, rho)
+    write_report(OUT / "report.tex", summary, hand_equivalent, judged_hand, removed_hand, rho, args.programs)
 
     mismatches = [
         row["label"]

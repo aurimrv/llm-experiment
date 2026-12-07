@@ -345,7 +345,12 @@ def build_parser() -> argparse.ArgumentParser:
             "a timestamped test report."
         )
     )
-    parser.add_argument("--base-dir", required=True, type=Path, help="directory that contains <program>.c")
+    parser.add_argument(
+        "--base-dir",
+        required=True,
+        type=Path,
+        help="directory that contains <program>.c, such as the unpacked factorial-X directory",
+    )
     parser.add_argument("--program", required=True, help="source name without .c")
     parser.add_argument("--session", required=True, help="Proteum test-session name")
     parser.add_argument(

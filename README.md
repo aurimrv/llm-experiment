@@ -12,23 +12,72 @@ A mutant is equivalent only when every input produces the same stdout and the sa
 
 The subject program is `factorial.c`. It reads one integer from the keyboard and prints its factorial. A negative number prints `Error!`. It takes no command-line parameters, so a Poke-Tool case for it is a `tecN.tes` file.
 
-Every command below is run from the repository root through `scripts/container.sh`. That script starts the container. It is not a separate step.
+Each student runs every model once per execution. An execution is a number from 1 to 10. The script stores execution 1 as `exec-01`, execution 2 as `exec-02`, and so on through `exec-10`. The results for one model are stored at:
 
-## Requirements
+```text
+programs/<student-id>/exec-NN/factorial-<model>
+```
 
-Docker, with permission to run `docker compose`. The `llm-experiment` image supplies Python 3 with the packages from `scripts/requirements.txt`, gcc, clang, make, gawk, indent, Tcl/Tk 8.6 (`wish`), xterm, and the ProteumIM programs from `tools/ProteumIM64/bin`. The host does not need those packages.
+`<student-id>` is the identifier you were given, such as `up704342`. Use your own identifier. `programs/up704342/exec-01/` is a completed execution already in the repository, not a directory to write into.
 
-OpenRouter calls need `OPENROUTER_API_KEY` in `.env`. Ollama calls need a running Ollama server and no API key. The default Ollama URL is `http://127.0.0.1:11434`.
+`scripts/run-execution.sh` is the command that runs an execution. It starts each step through `scripts/container.sh`. The container has Python, gcc, and Proteum. Run the experiment scripts there. Proteum's preprocessor is `proteuIMcpp` in `tools/ProteumIM64/bin`, and the container sets `PROTEUMIMHOME` to that directory. A host `python` command does not, and Proteum then creates a session with no functions.
 
-Run the Python scripts inside the container. Proteum's preprocessor is `proteuIMcpp` in `tools/ProteumIM64/bin`, and the container sets `PROTEUMIMHOME` to that directory. A host `python` command does not, and Proteum then creates a session with no functions.
+## Before class
 
-## Setup
+Do this before the session. Pulling the local models takes a long time and several tens of gigabytes.
+
+1. Install Docker Engine and the Docker Compose plugin. `docker info` and `docker compose version` must succeed for your user, without `sudo`. On Linux, that means your user is in the `docker` group. Log out and back in after joining the group.
+
+2. Install Git and `unzip`.
+
+3. Install [Ollama](https://ollama.com) and make it accept connections from Docker. Ollama listens on `127.0.0.1` unless told otherwise, and the container cannot use that address. For the systemd service:
+
+```bash
+sudo systemctl edit ollama.service
+```
+
+Add these lines, then save:
+
+```ini
+[Service]
+Environment="OLLAMA_HOST=0.0.0.0:11434"
+```
+
+```bash
+sudo systemctl restart ollama
+```
+
+If you start Ollama by hand instead, use `OLLAMA_HOST=0.0.0.0:11434 ollama serve`.
+
+4. Clone the repository and enter it:
+
+```bash
+git clone https://github.com/aurimrv/llm-experiment.git
+cd llm-experiment
+```
+
+5. Pull the local models listed in `scripts/slms.txt`. The OpenRouter model on the last line is not pulled.
+
+```bash
+while IFS= read -r line; do
+  line="${line%%#*}"
+  line="${line//$'\r'/}"
+  line="${line#"${line%%[![:space:]]*}"}"
+  [[ -z "$line" ]] && continue
+  [[ "${line%%,*}" == "ollama" ]] || continue
+  ollama pull "${line##*,}"
+done < scripts/slms.txt
+```
+
+`curl -fsS http://127.0.0.1:11434/api/tags` on the host should list those models.
+
+6. Create `.env` from the example and set `OPENROUTER_API_KEY`. `.env` is not committed. The model list includes one OpenRouter model, `nvidia/nemotron-3-ultra-550b-a55b:free`, so the key is required. Leave `OLLAMA_BASE_URL` as `http://host.docker.internal:11434`. `compose.yaml` maps that name to the host.
 
 ```bash
 cp .env.example .env
 ```
 
-Set `OPENROUTER_API_KEY` in `.env` when the provider is OpenRouter. `.env` is not committed. The container reads it from the repository mount. `LLM_PROVIDER`, `LLM_MODEL`, and `LLM_TEMPERATURE` are the defaults for the equivalence step. `--provider`, `--model`, and `--temperature` override them. The other limits stay in `.env`:
+`LLM_PROVIDER`, `LLM_MODEL`, and `LLM_TEMPERATURE` are the defaults for a single equivalence command. `scripts/run-execution.sh` passes the provider and model for each line of `scripts/slms.txt`, so those three defaults are not what selects the class models. The other limits stay in `.env`:
 
 | Variable | Role |
 |---|---|
@@ -42,6 +91,50 @@ Set `OPENROUTER_API_KEY` in `.env` when the provider is OpenRouter. `.env` is no
 | `OPENROUTER_REASONING` | `false` sends `reasoning.enabled=false`. `true` leaves the model's own default |
 
 A 429 waits for `Retry-After` or `X-RateLimit-Reset` when that wait is under two minutes. A longer wait, an authentication failure, or an out-of-credit response stops the sweep. Start the same command again to continue.
+
+7. Build the image once. This also confirms Docker can start the container:
+
+```bash
+scripts/container.sh --build true
+```
+
+8. Confirm the container can reach Ollama:
+
+```bash
+scripts/container.sh python -c "from dotenv import load_dotenv; import os, urllib.request; load_dotenv('.env'); urllib.request.urlopen(os.environ['OLLAMA_BASE_URL'].rstrip('/') + '/api/tags', timeout=10); print('Ollama is reachable from the container')"
+```
+
+The class run does not need the Proteum window. `proteumim` is documented below for inspection only.
+
+## Run an execution
+
+From the repository root, with Ollama running. Replace `up000000` with your student id.
+
+Every model in `scripts/slms.txt`, for one execution:
+
+```bash
+scripts/run-execution.sh --student up000000 --exec 1
+```
+
+One model for one execution. The model name is the last column of `scripts/slms.txt`:
+
+```bash
+scripts/run-execution.sh --student up000000 --exec 1 --model qwen3.5:9b
+```
+
+```bash
+scripts/run-execution.sh --student up000000 --exec 1 --model nvidia/nemotron-3-ultra-550b-a55b:free
+```
+
+The next repetition is the same command with `--exec 2`, which is stored in `exec-02`. Execution 10 is stored in `exec-10`. Each number is a separate copy of the Proteum session. `--exec` accepts only 1 through 10.
+
+For each model, the script unpacks `programs/factorial-X.zip` into `programs/<student-id>/<exec>/` and renames `factorial-X` to `factorial-<model>`. The archive is the prepared factorial session: source, mutants, and the Proteum database. The script then asks that model whether each mutant is equivalent, exports the killing inputs, runs them in Proteum, and writes an alive/dead CSV.
+
+A model directory that already exists is continued. Answers already stored in its JSONL file are not requested again. If Proteum has already written a test report for that directory, the test set is not imported a second time. To start one model over, delete its directory and run that model again. That repeats the model calls.
+
+If the command stops, run the same command again. It continues with the models and mutants that are not finished. A model that fails is reported at the end, and the following models are still run.
+
+The files to keep for one model are the whole `factorial-<model>` directory. `result/` contains the JSONL answers and the CSV. `testset/` contains the Poke-Tool cases. `FACTORIAL_<timestamp>.lst` is the Proteum report. `result/<session>-mutant-status.csv` is the alive/dead list.
 
 ## Using `scripts/container.sh`
 
@@ -69,17 +162,13 @@ scripts/container.sh proteumim
 
 If the window does not appear, run `xhost +SI:localuser:$USER` on the host and start it again. On SELinux, a denial on `/tmp/.X11-unix` is fixed for this container with `docker compose run --security-opt label=disable`.
 
-## Program directories
+## What one model directory contains
 
-Each program lives in its own directory. Factorial is `programs/factorial`. Its source is `factorial.c`. `functions.txt` names the function under test, which is `main`. A finished model run in this repository is a copy of that directory named `programs/factorial-<model>/`, with that model's `result/` and `testset/` inside it.
+`factorial.c` reads one integer and prints its factorial. `functions.txt` names the function under test, `main`. The Proteum session name is `FACTORIAL`. `mutants/` holds the sources the model sees. `result/` holds the JSONL answers, the CSV, and the alive/dead list. `testset/` holds the Poke-Tool files.
 
-Format the source before preparing a Proteum session. `indent` is installed in the container.
+`scripts/run-execution.sh` creates this directory from `programs/factorial-X.zip` and runs steps 2 through 5. Step 1 is how that zip was built. Students do not run step 1.
 
-```bash
-scripts/container.sh indent -as -bbo -br -brf programs/factorial/factorial.c
-```
-
-The examples below use session name `FACTORIAL`. Step 1 creates that session. Run it once, then run steps 2, 3, and 4 against it. Step 5 reads the status Proteum recorded for each mutant. A second prepare fails at `test-new` because the session already exists.
+The commands below are the same steps, with the paths filled in for one model directory. Run them from the repository root through `scripts/container.sh` only when you need to repeat a single step.
 
 1. `01-prepare-program.py` creates the Proteum session and the mutant sources.
 2. `02-ask-equivalence.py` asks the model about each mutant and checks the killing test.
@@ -100,14 +189,14 @@ The examples below use session name `FACTORIAL`. Step 1 creates that session. Ru
 7. Write the original program and each remaining mutant, without the Proteum preamble, to `<base-dir>/mutants/`.
 8. Run `exemuta -exec -trace <session>` so the mutant database includes the anomalous and equivalent mutants, then write a test report with `report -tcase -L 447`. The file is `<session>_YYYYMMDD-HHMMSS.lst` in the program directory. Proteum adds the `.lst` suffix.
 
-`--functions` is a text file with one function name per line. The script keeps each source from the line that defines one of those functions, such as `int main (void)`. For factorial the file is `programs/factorial/functions.txt` and its only name is `main`.
+`--functions` is a text file with one function name per line. The script keeps each source from the line that defines one of those functions, such as `int main (void)`. For factorial the file is `programs/<student-id>/<exec>/factorial-<model>/functions.txt` and its only name is `main`.
 
 ```bash
 scripts/container.sh python scripts/01-prepare-program.py \
-  --base-dir programs/factorial \
+  --base-dir programs/<student-id>/<exec>/factorial-<model> \
   --program factorial \
   --session FACTORIAL \
-  --functions programs/factorial/functions.txt
+  --functions programs/<student-id>/<exec>/factorial-<model>/functions.txt
 ```
 
 The mutant files are `mutants/original_FACTORIAL.c` and `mutants/muta<N>_FACTORIAL.c`. `mutants/anomalous.txt` and `mutants/equivalents-trivial.txt` list the mutants left out of that set. `02-ask-equivalence.py` skips every mutant number in those files.
@@ -123,33 +212,33 @@ Mutant numbers listed in `anomalous.txt` or `equivalents-trivial.txt`, in the sa
 ```bash
 # First three mutants (ids 0, 1, and 2) with the model from .env
 scripts/container.sh python scripts/02-ask-equivalence.py \
-  --mutants-dir programs/factorial/mutants \
+  --mutants-dir programs/<student-id>/<exec>/factorial-<model>/mutants \
   --session FACTORIAL \
   --last 2
 
 # Every mutant file for the session
 scripts/container.sh python scripts/02-ask-equivalence.py \
-  --mutants-dir programs/factorial/mutants \
+  --mutants-dir programs/<student-id>/<exec>/factorial-<model>/mutants \
   --session FACTORIAL \
   --all
 
 # Another OpenRouter model
 scripts/container.sh python scripts/02-ask-equivalence.py \
-  --mutants-dir programs/factorial/mutants \
+  --mutants-dir programs/<student-id>/<exec>/factorial-<model>/mutants \
   --session FACTORIAL \
   --model anthropic/claude-3.5-sonnet \
   --last 2
 
 # Local Ollama model. No API key is required.
 scripts/container.sh python scripts/02-ask-equivalence.py \
-  --mutants-dir programs/factorial/mutants \
+  --mutants-dir programs/<student-id>/<exec>/factorial-<model>/mutants \
   --session FACTORIAL \
   --provider ollama \
   --model qwen2.5-coder:7b \
   --last 2
 ```
 
-Results go to `<program>/result/<provider>__<model>.jsonl`, beside that program's `mutants` directory. For factorial that is `programs/factorial/result/`. `--out` chooses another file. Mutant ids already in the file are skipped, so a stopped run resumes instead of calling the model twice.
+Results go to `<program>/result/<provider>__<model>.jsonl`, beside that program's `mutants` directory. For factorial that is `programs/<student-id>/<exec>/factorial-<model>/result/`. `--out` chooses another file. Mutant ids already in the file are skipped, so a stopped run resumes instead of calling the model twice.
 
 Each line includes a `usage` object. `input_tokens` and `output_tokens` are the provider counts. `cost_usd` is the amount OpenRouter charged, in credits. `input_cost_usd` and `output_cost_usd` are the upstream prompt and completion charges when OpenRouter reports that split. A repair call adds its tokens and cost to the first call. Ollama rows use the local token counts and a cost of zero. A failed call stores nulls in `usage`.
 
@@ -167,7 +256,7 @@ Each line has a `status`:
 
 ## 3. Export a CSV and a test set
 
-`03-export-results.py` reads one JSONL file and the Proteum session. It writes a CSV in the program's `result` directory and a Poke-Tool test set in a subdirectory of the program. `--out testset` creates `programs/factorial/testset`. Replace the `--json` path with the file step 2 wrote for the model you ran.
+`03-export-results.py` reads one JSONL file and the Proteum session. It writes a CSV in the program's `result` directory and a Poke-Tool test set in a subdirectory of the program. `--out testset` creates `testset/` inside the model directory. The `--json` path is the file step 2 wrote. For `qwen3.5:9b` that file is `result/ollama__qwen3.5-9b.jsonl`.
 
 Proteum reads two file names. `inputN.tes` holds command-line parameters. `tecN.tes` holds keyboard input. A program that accepts both gets both files with the same number. A program that accepts only one of them gets only that file. The current JSONL stores keyboard input in `stdin`. Command-line parameters are read from `parameters`, `argv`, or `command_line` when a record has one of those fields.
 
@@ -175,8 +264,8 @@ Duplicate inputs are stored once. `0` and `0` followed by a newline are the same
 
 ```bash
 scripts/container.sh python scripts/03-export-results.py \
-  --program programs/factorial \
-  --json programs/factorial/result/openrouter__nvidia__nemotron-3-ultra-550b-a55b-free.jsonl \
+  --program programs/<student-id>/<exec>/factorial-qwen3.5-9b \
+  --json programs/<student-id>/<exec>/factorial-qwen3.5-9b/result/ollama__qwen3.5-9b.jsonl \
   --session FACTORIAL \
   --out testset
 ```
@@ -205,18 +294,18 @@ The selected files are added to the test cases already stored in the session. Pr
 
 ```bash
 scripts/container.sh python scripts/04-run-testset.py \
-  --program programs/factorial \
+  --program programs/<student-id>/<exec>/factorial-<model> \
   --session FACTORIAL \
-  --testset programs/factorial/testset
+  --testset programs/<student-id>/<exec>/factorial-<model>/testset
 ```
 
 A shorter range:
 
 ```bash
 scripts/container.sh python scripts/04-run-testset.py \
-  --program programs/factorial \
+  --program programs/<student-id>/<exec>/factorial-<model> \
   --session FACTORIAL \
-  --testset programs/factorial/testset \
+  --testset programs/<student-id>/<exec>/factorial-<model>/testset \
   --first 1 \
   --last 1
 ```
@@ -227,18 +316,16 @@ scripts/container.sh python scripts/04-run-testset.py \
 
 ```bash
 scripts/container.sh python scripts/05-report-mutant-status.py \
-  --program programs/factorial \
+  --program programs/<student-id>/<exec>/factorial-<model> \
   --session FACTORIAL
 ```
 
-For factorial that file is `programs/factorial/result/FACTORIAL-mutant-status.csv`.
+For factorial that file is `programs/<student-id>/<exec>/factorial-<model>/result/FACTORIAL-mutant-status.csv`.
 
-## Several local models
+## Compare one execution
 
-`scripts/run-all-slms.sh` repeats steps 2 and 3 for the Ollama models in `scripts/slms.txt`, against the factorial session. It calls `scripts/container.sh` for each model. Prepare the session with step 1 before starting it.
+`analysis/factorial-models/analyze_models.py` reads one execution directory. The default is `programs/up704342/exec-01`. Pass `--programs` for another student or another repetition:
 
 ```bash
-scripts/run-all-slms.sh
+python3 analysis/factorial-models/analyze_models.py --programs programs/up000000/exec-01
 ```
-
-Collected factorial runs and the comparison of equivalence judgments against mutation score are under `analysis/factorial-models/`.

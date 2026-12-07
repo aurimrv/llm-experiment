@@ -240,7 +240,12 @@ def build_parser() -> argparse.ArgumentParser:
             "Command-line parameters are written to inputN.tes and keyboard input to tecN.tes. Duplicate inputs are kept once."
         )
     )
-    parser.add_argument("--program", required=True, type=Path, help="program directory, such as programs/factorial")
+    parser.add_argument(
+        "--program",
+        required=True,
+        type=Path,
+        help="program directory, such as programs/<student>/exec-01/factorial-<model>",
+    )
     parser.add_argument("--json", required=True, type=Path, help="equivalence JSONL file for that program")
     parser.add_argument("--session", required=True, help="Proteum session name, used to read mutant operators")
     parser.add_argument(

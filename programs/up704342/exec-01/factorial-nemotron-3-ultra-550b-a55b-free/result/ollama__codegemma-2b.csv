@@ -1,0 +1,453 @@
+mutant_number,operator,status,input,original_output,mutant_output,input_tokens,output_tokens,input_cost,output_cost,time_spent
+0,u-Cccr,equivalent,"<one integer>
+",,,439,24,0.0,0.0,26.35
+1,u-Cccr,equivalent,"<one integer>
+",,,453,24,0.0,0.0,3.7
+2,u-Cccr,equivalent,"<one integer>
+",,,443,24,0.0,0.0,3.695
+3,u-Cccr,equivalent,"<one integer>
+",,,409,24,0.0,0.0,3.691
+4,u-CCDL,equivalent,"<one integer>
+",,,447,24,0.0,0.0,3.7
+5,u-CCDL,equivalent,"<one integer>
+",,,437,24,0.0,0.0,3.693
+6,u-Ccsr,equivalent,"<one integer>
+",,,452,24,0.0,0.0,3.696
+7,u-Ccsr,equivalent,"<one integer>
+",,,452,24,0.0,0.0,3.695
+8,u-Ccsr,equivalent,"<one integer>
+",,,453,24,0.0,0.0,3.694
+9,u-Ccsr,equivalent,"<one integer>
+",,,453,24,0.0,0.0,3.695
+10,u-Ccsr,equivalent,"<one integer>
+",,,445,24,0.0,0.0,3.696
+11,u-Ccsr,equivalent,"<one integer>
+",,,445,24,0.0,0.0,3.698
+12,u-Ccsr,equivalent,"<one integer>
+",,,444,24,0.0,0.0,3.697
+13,u-Ccsr,equivalent,"<one integer>
+",,,444,24,0.0,0.0,3.699
+14,u-Ccsr,equivalent,"<one integer>
+",,,446,24,0.0,0.0,3.693
+15,u-Ccsr,equivalent,"<one integer>
+",,,446,24,0.0,0.0,3.701
+16,u-Ccsr,equivalent,"<one integer>
+",,,436,24,0.0,0.0,3.697
+17,u-Ccsr,equivalent,"<one integer>
+",,,436,24,0.0,0.0,3.698
+18,u-CRCR,equivalent,"<one integer>
+",,,454,24,0.0,0.0,3.7
+19,u-CRCR,equivalent,"<one integer>
+",,,454,24,0.0,0.0,3.698
+20,u-CRCR,equivalent,"<one integer>
+",,,454,24,0.0,0.0,3.698
+21,u-CRCR,equivalent,"<one integer>
+",,,456,24,0.0,0.0,3.699
+22,u-CRCR,equivalent,"<one integer>
+",,,456,24,0.0,0.0,3.698
+23,u-CRCR,equivalent,"<one integer>
+",,,455,24,0.0,0.0,3.7
+24,u-CRCR,equivalent,"<one integer>
+",,,455,24,0.0,0.0,3.701
+25,u-CRCR,equivalent,"<one integer>
+",,,459,24,0.0,0.0,3.696
+26,u-CRCR,equivalent,"<one integer>
+",,,459,24,0.0,0.0,3.696
+27,u-CRCR,equivalent,"<one integer>
+",,,459,24,0.0,0.0,3.699
+28,u-CRCR,equivalent,"<one integer>
+",,,445,24,0.0,0.0,3.696
+29,u-CRCR,equivalent,"<one integer>
+",,,445,24,0.0,0.0,3.699
+30,u-CRCR,equivalent,"<one integer>
+",,,449,24,0.0,0.0,3.698
+31,u-CRCR,equivalent,"<one integer>
+",,,449,24,0.0,0.0,3.697
+32,u-CRCR,equivalent,"<one integer>
+",,,449,24,0.0,0.0,3.701
+33,u-CRCR,equivalent,"<one integer>
+",,,444,24,0.0,0.0,3.701
+34,u-CRCR,equivalent,"<one integer>
+",,,444,24,0.0,0.0,3.703
+35,u-CRCR,equivalent,"<one integer>
+",,,448,24,0.0,0.0,3.698
+36,u-CRCR,equivalent,"<one integer>
+",,,448,24,0.0,0.0,3.7
+37,u-CRCR,equivalent,"<one integer>
+",,,448,24,0.0,0.0,3.695
+38,u-CRCR,equivalent,"<one integer>
+",,,446,24,0.0,0.0,3.697
+39,u-CRCR,equivalent,"<one integer>
+",,,446,24,0.0,0.0,3.699
+40,u-CRCR,equivalent,"<one integer>
+",,,446,24,0.0,0.0,3.698
+41,u-CRCR,equivalent,"<one integer>
+",,,448,24,0.0,0.0,3.7
+42,u-CRCR,equivalent,"<one integer>
+",,,448,24,0.0,0.0,3.701
+43,u-CRCR,equivalent,"<one integer>
+",,,436,24,0.0,0.0,3.698
+44,u-CRCR,equivalent,"<one integer>
+",,,436,24,0.0,0.0,3.7
+45,u-CRCR,equivalent,"<one integer>
+",,,436,24,0.0,0.0,3.697
+46,u-CRCR,equivalent,"<one integer>
+",,,438,24,0.0,0.0,3.696
+47,u-CRCR,equivalent,"<one integer>
+",,,438,24,0.0,0.0,3.695
+48,u-OAAN,equivalent,"<one integer>
+",,,444,24,0.0,0.0,3.699
+49,u-OAAN,equivalent,"<one integer>
+",,,444,24,0.0,0.0,3.697
+50,u-OAAN,equivalent,"<one integer>
+",,,444,24,0.0,0.0,3.697
+51,u-OAAN,equivalent,"<one integer>
+",,,444,24,0.0,0.0,3.696
+52,u-OABN,equivalent,"<one integer>
+",,,444,24,0.0,0.0,3.693
+53,u-OABN,equivalent,"<one integer>
+",,,444,24,0.0,0.0,3.697
+54,u-OABN,equivalent,"<one integer>
+",,,444,24,0.0,0.0,3.698
+55,u-OALN,equivalent,"<one integer>
+",,,444,24,0.0,0.0,3.697
+56,u-OALN,equivalent,"<one integer>
+",,,444,24,0.0,0.0,3.698
+57,u-OARN,equivalent,"<one integer>
+",,,444,24,0.0,0.0,3.7
+58,u-OARN,equivalent,"<one integer>
+",,,444,24,0.0,0.0,3.695
+59,u-OARN,equivalent,"<one integer>
+",,,444,24,0.0,0.0,3.698
+60,u-OARN,equivalent,"<one integer>
+",,,444,24,0.0,0.0,3.696
+61,u-OARN,equivalent,"<one integer>
+",,,444,24,0.0,0.0,3.697
+62,u-OARN,equivalent,"<one integer>
+",,,444,24,0.0,0.0,3.697
+63,u-OASN,equivalent,"<one integer>
+",,,444,24,0.0,0.0,3.696
+64,u-OASN,equivalent,"<one integer>
+",,,444,24,0.0,0.0,3.696
+65,u-OCNG,equivalent,"<one integer>
+",,,457,24,0.0,0.0,3.698
+66,u-OCNG,equivalent,"<one integer>
+",,,447,24,0.0,0.0,3.699
+67,u-OEAA,anomalous,,,,,,,,
+68,u-OEAA,anomalous,,,,,,,,
+69,u-OEAA,anomalous,,,,,,,,
+70,u-OEAA,anomalous,,,,,,,,
+71,u-OEAA,anomalous,,,,,,,,
+72,u-OEAA,anomalous,,,,,,,,
+73,u-OEAA,anomalous,,,,,,,,
+74,u-OEAA,anomalous,,,,,,,,
+75,u-OEAA,anomalous,,,,,,,,
+76,u-OEAA,anomalous,,,,,,,,
+77,u-OEAA,equivalent,"<one integer>
+",,,444,24,0.0,0.0,3.696
+78,u-OEAA,equivalent,"<one integer>
+",,,444,24,0.0,0.0,3.705
+79,u-OEAA,equivalent,"<one integer>
+",,,444,24,0.0,0.0,3.7
+80,u-OEAA,equivalent,"<one integer>
+",,,444,24,0.0,0.0,3.698
+81,u-OEAA,equivalent,"<one integer>
+",,,444,24,0.0,0.0,3.698
+82,u-OEBA,anomalous,,,,,,,,
+83,u-OEBA,anomalous,,,,,,,,
+84,u-OEBA,anomalous,,,,,,,,
+85,u-OEBA,anomalous,,,,,,,,
+86,u-OEBA,anomalous,,,,,,,,
+87,u-OEBA,anomalous,,,,,,,,
+88,u-OEBA,equivalent,"<one integer>
+",,,444,24,0.0,0.0,3.699
+89,u-OEBA,equivalent,"<one integer>
+",,,444,24,0.0,0.0,3.695
+90,u-OEBA,equivalent,"<one integer>
+",,,444,24,0.0,0.0,3.696
+91,u-OESA,anomalous,,,,,,,,
+92,u-OESA,anomalous,,,,,,,,
+93,u-OESA,anomalous,,,,,,,,
+94,u-OESA,anomalous,,,,,,,,
+95,u-OESA,equivalent,"<one integer>
+",,,444,24,0.0,0.0,3.696
+96,u-OESA,equivalent,"<one integer>
+",,,444,24,0.0,0.0,3.698
+97,u-Oido,equivalent,"<one integer>
+",,,435,24,0.0,0.0,3.7
+98,u-OODL,equivalent,"<one integer>
+",,,449,24,0.0,0.0,3.697
+99,u-OODL,equivalent,"<one integer>
+",,,449,24,0.0,0.0,3.695
+100,u-OODL,equivalent,"<one integer>
+",,,441,24,0.0,0.0,3.696
+101,u-OODL,equivalent,"<one integer>
+",,,441,24,0.0,0.0,3.695
+102,u-OODL,equivalent,"<one integer>
+",,,440,24,0.0,0.0,3.695
+103,u-OODL,equivalent,"<one integer>
+",,,440,24,0.0,0.0,3.697
+104,u-ORAN,equivalent,"<one integer>
+",,,457,24,0.0,0.0,3.697
+105,u-ORAN,equivalent,"<one integer>
+",,,457,24,0.0,0.0,3.698
+106,u-ORAN,equivalent,"<one integer>
+",,,457,24,0.0,0.0,3.697
+107,u-ORAN,equivalent,"<one integer>
+",,,457,24,0.0,0.0,3.696
+108,u-ORAN,equivalent,"<one integer>
+",,,457,24,0.0,0.0,3.698
+109,u-ORAN,equivalent,"<one integer>
+",,,447,24,0.0,0.0,3.704
+110,u-ORAN,equivalent,"<one integer>
+",,,447,24,0.0,0.0,3.698
+111,u-ORAN,equivalent,"<one integer>
+",,,447,24,0.0,0.0,3.698
+112,u-ORAN,equivalent,"<one integer>
+",,,447,24,0.0,0.0,3.697
+113,u-ORAN,equivalent,"<one integer>
+",,,447,24,0.0,0.0,3.696
+114,u-ORBN,equivalent,"<one integer>
+",,,457,24,0.0,0.0,3.697
+115,u-ORBN,equivalent,"<one integer>
+",,,457,24,0.0,0.0,3.695
+116,u-ORBN,equivalent,"<one integer>
+",,,457,24,0.0,0.0,3.697
+117,u-ORBN,equivalent,"<one integer>
+",,,447,24,0.0,0.0,3.696
+118,u-ORBN,equivalent,"<one integer>
+",,,447,24,0.0,0.0,3.694
+119,u-ORBN,equivalent,"<one integer>
+",,,447,24,0.0,0.0,3.7
+120,u-ORLN,equivalent,"<one integer>
+",,,457,24,0.0,0.0,3.697
+121,u-ORLN,equivalent,"<one integer>
+",,,457,24,0.0,0.0,3.695
+122,u-ORLN,equivalent,"<one integer>
+",,,447,24,0.0,0.0,3.696
+123,u-ORLN,equivalent,"<one integer>
+",,,447,24,0.0,0.0,3.699
+124,u-ORRN,equivalent,"<one integer>
+",,,457,24,0.0,0.0,3.698
+125,u-ORRN,equivalent,"<one integer>
+",,,457,24,0.0,0.0,3.698
+126,u-ORRN,equivalent,"<one integer>
+",,,457,24,0.0,0.0,3.698
+127,u-ORRN,equivalent,"<one integer>
+",,,457,24,0.0,0.0,3.7
+128,u-ORRN,equivalent,"<one integer>
+",,,457,24,0.0,0.0,3.695
+129,u-ORRN,equivalent,"<one integer>
+",,,447,24,0.0,0.0,3.697
+130,u-ORRN,equivalent,"<one integer>
+",,,447,24,0.0,0.0,3.696
+131,u-ORRN,equivalent,"<one integer>
+",,,447,24,0.0,0.0,3.695
+132,u-ORRN,equivalent,"<one integer>
+",,,447,24,0.0,0.0,3.698
+133,u-ORRN,equivalent,"<one integer>
+",,,447,24,0.0,0.0,3.698
+134,u-ORSN,equivalent,"<one integer>
+",,,457,24,0.0,0.0,3.698
+135,u-ORSN,equivalent,"<one integer>
+",,,457,24,0.0,0.0,3.698
+136,u-ORSN,equivalent,"<one integer>
+",,,447,24,0.0,0.0,3.698
+137,u-ORSN,equivalent,"<one integer>
+",,,447,24,0.0,0.0,3.696
+138,u-SMTC,equivalent,"<one integer>
+",,,541,24,0.0,0.0,3.704
+139,u-SMTT,equivalent,"<one integer>
+",,,541,24,0.0,0.0,3.708
+140,u-SMVB,equivalent,"<one integer>
+",,,441,24,0.0,0.0,3.698
+141,u-SMVB,equivalent,"<one integer>
+",,,445,24,0.0,0.0,3.696
+142,u-SRSR,equivalent,"<one integer>
+",,,437,24,0.0,0.0,3.704
+143,u-SRSR,equivalent,"<one integer>
+",,,441,24,0.0,0.0,3.7
+144,u-SRSR,equivalent,"<one integer>
+",,,448,24,0.0,0.0,3.702
+145,u-SRSR,equivalent,"<one integer>
+",,,450,24,0.0,0.0,3.701
+146,u-SRSR,equivalent,"<one integer>
+",,,436,24,0.0,0.0,3.702
+147,u-SRSR,equivalent,"<one integer>
+",,,437,24,0.0,0.0,3.701
+148,u-SRSR,equivalent,"<one integer>
+",,,454,24,0.0,0.0,3.695
+149,u-SRSR,equivalent,"<one integer>
+",,,451,24,0.0,0.0,3.7
+150,u-SRSR,equivalent,"<one integer>
+",,,422,24,0.0,0.0,3.698
+151,u-SRSR,equivalent,"<one integer>
+",,,461,24,0.0,0.0,3.696
+152,u-SRSR,equivalent,"<one integer>
+",,,419,24,0.0,0.0,3.694
+153,u-SRSR,equivalent,"<one integer>
+",,,439,24,0.0,0.0,3.698
+154,u-SRSR,equivalent,"<one integer>
+",,,417,24,0.0,0.0,3.692
+155,u-SSDL,anomalous,,,,,,,,
+156,u-SSDL,equivalent,"<one integer>
+",,,435,24,0.0,0.0,3.699
+157,u-SSDL,anomalous,,,,,,,,
+158,u-SSDL,anomalous,,,,,,,,
+159,u-SSDL,equivalent,"<one integer>
+",,,430,24,0.0,0.0,3.696
+160,u-SSDL,equivalent,"<one integer>
+",,,431,24,0.0,0.0,3.697
+161,u-SSDL,equivalent,"<one integer>
+",,,448,24,0.0,0.0,3.698
+162,u-SSDL,equivalent,"<one integer>
+",,,445,24,0.0,0.0,3.698
+163,u-SSDL,equivalent,"<one integer>
+",,,416,24,0.0,0.0,3.695
+164,u-SSDL,equivalent,"<one integer>
+",,,455,24,0.0,0.0,3.704
+165,u-SSDL,equivalent,"<one integer>
+",,,413,24,0.0,0.0,3.695
+166,u-SSDL,equivalent,"<one integer>
+",,,433,24,0.0,0.0,3.7
+167,u-SSDL,equivalent-trivial,,,,,,,,
+168,u-SSDL,equivalent,"<one integer>
+",,,413,24,0.0,0.0,3.699
+169,u-STRI,equivalent,"<one integer>
+",,,471,24,0.0,0.0,3.704
+170,u-STRI,equivalent,"<one integer>
+",,,471,24,0.0,0.0,3.71
+171,u-STRP,equivalent,"<one integer>
+",,,443,24,0.0,0.0,3.701
+172,u-STRP,equivalent,"<one integer>
+",,,447,24,0.0,0.0,3.703
+173,u-STRP,equivalent,"<one integer>
+",,,454,24,0.0,0.0,3.698
+174,u-STRP,equivalent,"<one integer>
+",,,456,24,0.0,0.0,3.698
+175,u-STRP,equivalent,"<one integer>
+",,,442,24,0.0,0.0,3.694
+176,u-STRP,equivalent,"<one integer>
+",,,443,24,0.0,0.0,3.696
+177,u-STRP,equivalent,"<one integer>
+",,,462,24,0.0,0.0,3.699
+178,u-STRP,equivalent,"<one integer>
+",,,457,24,0.0,0.0,3.702
+179,u-STRP,equivalent,"<one integer>
+",,,428,24,0.0,0.0,3.696
+180,u-STRP,equivalent,"<one integer>
+",,,469,24,0.0,0.0,3.698
+181,u-STRP,equivalent,"<one integer>
+",,,425,24,0.0,0.0,3.697
+182,u-STRP,equivalent,"<one integer>
+",,,445,24,0.0,0.0,3.704
+183,u-STRP,equivalent,"<one integer>
+",,,417,24,0.0,0.0,3.696
+184,u-STRP,equivalent,"<one integer>
+",,,427,24,0.0,0.0,3.699
+185,u-SWDD,equivalent,"<one integer>
+",,,486,24,0.0,0.0,3.703
+186,u-VDTR,equivalent,"<one integer>
+",,,466,24,0.0,0.0,3.699
+187,u-VDTR,equivalent,"<one integer>
+",,,466,24,0.0,0.0,3.698
+188,u-VDTR,equivalent,"<one integer>
+",,,466,24,0.0,0.0,3.699
+189,u-VDTR,equivalent,"<one integer>
+",,,471,24,0.0,0.0,3.702
+190,u-VDTR,equivalent,"<one integer>
+",,,471,24,0.0,0.0,3.706
+191,u-VDTR,equivalent,"<one integer>
+",,,471,24,0.0,0.0,3.702
+192,u-VDTR,equivalent,"<one integer>
+",,,461,24,0.0,0.0,3.697
+193,u-VDTR,equivalent,"<one integer>
+",,,461,24,0.0,0.0,3.695
+194,u-VDTR,equivalent,"<one integer>
+",,,461,24,0.0,0.0,3.697
+195,u-VDTR,equivalent,"<one integer>
+",,,460,24,0.0,0.0,3.699
+196,u-VDTR,equivalent,"<one integer>
+",,,460,24,0.0,0.0,3.701
+197,u-VDTR,equivalent,"<one integer>
+",,,460,24,0.0,0.0,3.698
+198,u-VDTR,equivalent,"<one integer>
+",,,458,24,0.0,0.0,3.696
+199,u-VDTR,equivalent,"<one integer>
+",,,458,24,0.0,0.0,3.696
+200,u-VDTR,equivalent,"<one integer>
+",,,458,24,0.0,0.0,3.694
+201,u-VDTR,equivalent,"<one integer>
+",,,448,24,0.0,0.0,3.7
+202,u-VDTR,equivalent,"<one integer>
+",,,448,24,0.0,0.0,3.694
+203,u-VDTR,equivalent,"<one integer>
+",,,448,24,0.0,0.0,3.699
+204,u-VLSR,anomalous,,,,,,,,
+205,u-VLSR,anomalous,,,,,,,,
+206,u-VLSR,anomalous,,,,,,,,
+207,u-VLSR,anomalous,,,,,,,,
+208,u-VLSR,anomalous,,,,,,,,
+209,u-VLSR,anomalous,,,,,,,,
+210,u-VLSR,anomalous,,,,,,,,
+211,u-VLSR,equivalent,"<one integer>
+",,,454,24,0.0,0.0,3.696
+212,u-VLSR,equivalent-trivial,,,,,,,,
+213,u-VLSR,equivalent,"<one integer>
+",,,457,24,0.0,0.0,3.698
+214,u-VLSR,equivalent,"<one integer>
+",,,447,24,0.0,0.0,3.695
+215,u-VLSR,equivalent,"<one integer>
+",,,447,24,0.0,0.0,3.697
+216,u-VLSR,equivalent,"<one integer>
+",,,446,24,0.0,0.0,3.698
+217,u-VLSR,equivalent,"<one integer>
+",,,446,24,0.0,0.0,3.696
+218,u-VLSR,equivalent,"<one integer>
+",,,446,24,0.0,0.0,3.695
+219,u-VLSR,equivalent,"<one integer>
+",,,446,24,0.0,0.0,3.697
+220,u-VLSR,equivalent,"<one integer>
+",,,446,24,0.0,0.0,3.696
+221,u-VLSR,equivalent,"<one integer>
+",,,446,24,0.0,0.0,3.7
+222,u-VLSR,equivalent,"<one integer>
+",,,437,24,0.0,0.0,3.697
+223,u-VLSR,equivalent,"<one integer>
+",,,437,24,0.0,0.0,3.694
+224,u-VLSR,equivalent,"<one integer>
+",,,436,24,0.0,0.0,3.697
+225,u-VLSR,equivalent,"<one integer>
+",,,436,24,0.0,0.0,3.702
+226,u-VTWD,equivalent,"<one integer>
+",,,458,24,0.0,0.0,3.699
+227,u-VTWD,equivalent,"<one integer>
+",,,460,24,0.0,0.0,3.704
+228,u-VTWD,equivalent,"<one integer>
+",,,463,24,0.0,0.0,3.703
+229,u-VTWD,equivalent,"<one integer>
+",,,465,24,0.0,0.0,3.696
+230,u-VTWD,equivalent,"<one integer>
+",,,453,24,0.0,0.0,3.693
+231,u-VTWD,equivalent,"<one integer>
+",,,455,24,0.0,0.0,3.697
+232,u-VTWD,equivalent,"<one integer>
+",,,452,24,0.0,0.0,3.695
+233,u-VTWD,equivalent,"<one integer>
+",,,454,24,0.0,0.0,3.697
+234,u-VTWD,equivalent,"<one integer>
+",,,450,24,0.0,0.0,3.694
+235,u-VTWD,equivalent,"<one integer>
+",,,452,24,0.0,0.0,3.697
+236,u-VTWD,equivalent,"<one integer>
+",,,440,24,0.0,0.0,3.696
+237,u-VTWD,equivalent,"<one integer>
+",,,442,24,0.0,0.0,3.696
+238,u-VVDL,equivalent,"<one integer>
+",,,451,24,0.0,0.0,3.698
+239,u-VVDL,equivalent,"<one integer>
+",,,441,24,0.0,0.0,3.701
+240,u-VVDL,equivalent,"<one integer>
+",,,440,24,0.0,0.0,3.7
+241,u-VVDL,equivalent,"<one integer>
+",,,440,24,0.0,0.0,3.698
