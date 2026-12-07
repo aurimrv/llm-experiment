@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Before class: prepare your machine</title>
+  <style>
+    body {
+      font-family: "Liberation Serif", Georgia, serif;
+      font-size: 11.5pt;
+      line-height: 1.45;
+      color: #1a1a1a;
+      max-width: 42rem;
+      margin: 2rem auto;
+      padding: 0 1.25rem 3rem;
+    }
+    h1 { font-size: 1.6rem; line-height: 1.2; margin-bottom: 0.3rem; }
+    h2 { font-size: 1.15rem; margin-top: 1.6rem; border-bottom: 1px solid #ccc; padding-bottom: 0.15rem; }
+    h3 { font-size: 1rem; margin-top: 1.1rem; }
+    p, li { orphans: 3; widows: 3; }
+    code, pre { font-family: "Liberation Mono", Consolas, monospace; font-size: 0.86em; }
+    code { background: #f3f3f3; padding: 0.05em 0.25em; }
+    pre {
+      background: #f6f6f6;
+      border: 1px solid #e2e2e2;
+      padding: 0.7rem 0.85rem;
+      overflow-x: auto;
+      line-height: 1.35;
+      page-break-inside: avoid;
+    }
+    .done { background: #f7faf4; border-left: 4px solid #3d6b2f; padding: 0.6rem 0.9rem; }
+    ol.steps > li { margin: 0.7rem 0; }
+    ul { margin-top: 0.3rem; }
+  </style>
+</head>
+<body>
+  <h1>Before class: prepare your machine</h1>
+  <p>Complete this before the session. Use a Linux computer, a Mac, or a Windows computer. An iPhone or an iPad cannot run this lab.</p>
+  <p class="done">You are ready when the last check prints <code>Ollama is reachable from the container</code> and your <code>.env</code> file contains an OpenRouter API key.</p>
+
+  <h2>1. Linux</h2>
+  <ol class="steps">
+    <li>Install Docker Engine, the Docker Compose plugin, Git, and <code>unzip</code>.</li>
+    <li>Add your user to the <code>docker</code> group, then log out and back in. These commands must succeed without <code>sudo</code>:
+      <pre>docker info
+docker compose version</pre>
+    </li>
+    <li>Install Ollama from <a href="https://ollama.com">https://ollama.com</a>.</li>
+    <li>Make Ollama listen on all interfaces, so the container can reach it:
+      <pre>sudo systemctl edit ollama.service</pre>
+      Add these lines, save, and restart the service:
+      <pre>[Service]
+Environment="OLLAMA_HOST=0.0.0.0:11434"</pre>
+      <pre>sudo systemctl restart ollama</pre>
+      If you start Ollama yourself instead of using the service, start it with <code>OLLAMA_HOST=0.0.0.0:11434 ollama serve</code>.
+    </li>
+  </ol>
+
+  <h2>2. macOS</h2>
+  <ol class="steps">
+    <li>Install Docker Desktop and open it once. Wait until it is running.</li>
+    <li>Install Git. If <code>git</code> is missing, run <code>xcode-select --install</code>. <code>unzip</code> is already on macOS.</li>
+    <li>Install Ollama from <a href="https://ollama.com">https://ollama.com</a>.</li>
+    <li>In Terminal, <code>docker info</code> and <code>docker compose version</code> must succeed.</li>
+    <li>Quit Ollama, then run:
+      <pre>launchctl setenv OLLAMA_HOST "0.0.0.0:11434"</pre>
+      Open Ollama again. Run that command again after a reboot.
+    </li>
+  </ol>
+
+  <h2>3. Windows</h2>
+  <ol class="steps">
+    <li>Install WSL2 with Ubuntu.</li>
+    <li>Install Docker Desktop and turn on WSL integration for that Ubuntu distro.</li>
+    <li>Install Ollama for Windows from <a href="https://ollama.com">https://ollama.com</a>.</li>
+    <li>In Windows, set a user environment variable <code>OLLAMA_HOST</code> to <code>0.0.0.0:11434</code>. Quit Ollama from the system tray and open it again.</li>
+    <li>Open the Ubuntu terminal. Do the rest of this handout there, not in PowerShell:
+      <pre>sudo apt update
+sudo apt install -y git unzip
+docker info
+docker compose version</pre>
+    </li>
+  </ol>
+
+  <h2>4. Steps for every system</h2>
+  <ol class="steps">
+    <li>Clone the repository and enter it:
+      <pre>git clone https://github.com/aurimrv/llm-experiment.git
+cd llm-experiment</pre>
+    </li>
+    <li>Pull the local models. This download is large, on the order of several tens of gigabytes, so use a connection that can stay up. The OpenRouter model is not pulled.
+      <pre>while IFS= read -r line; do
+  line="${line%%#*}"
+  line="${line//$'\r'/}"
+  line="${line#"${line%%[![:space:]]*}"}"
+  [[ -z "$line" ]] &amp;&amp; continue
+  [[ "${line%%,*}" == "ollama" ]] || continue
+  ollama pull "${line##*,}"
+done &lt; scripts/slms.txt</pre>
+      <p>On Windows, run that loop inside Ubuntu only when Ollama is installed inside Ubuntu. If Ollama is the Windows application, run <code>ollama pull</code> in PowerShell for each of these names:</p>
+      <pre>qwen3.5:9b
+qwen3.5:4b
+ministral-3:8b
+ministral-3:3b
+nemotron-3-nano:4b
+phi3.5:3.8b
+granite-code:3b
+deepseek-coder:1.3b
+codegemma:2b
+qwen2.5-coder:3b
+qwen2.5-coder:1.5b
+qwen2.5-coder:0.5b
+phi3:mini</pre>
+    </li>
+    <li>Create an OpenRouter account and an API key. Then:
+      <pre>cp .env.example .env</pre>
+      Put the key in <code>OPENROUTER_API_KEY</code>. Leave <code>OLLAMA_BASE_URL</code> as <code>http://host.docker.internal:11434</code>.
+    </li>
+    <li>Build the experiment image:
+      <pre>scripts/container.sh --build true</pre>
+    </li>
+  </ol>
+
+  <h2>5. Check before class</h2>
+  <p>On the machine where Ollama is running, this command must list the models:</p>
+  <pre>curl -fsS http://127.0.0.1:11434/api/tags</pre>
+  <p>From the repository directory, this command must print <code>Ollama is reachable from the container</code>:</p>
+  <pre>scripts/container.sh python -c "from dotenv import load_dotenv; import os, urllib.request; load_dotenv('.env'); urllib.request.urlopen(os.environ['OLLAMA_BASE_URL'].rstrip('/') + '/api/tags', timeout=10); print('Ollama is reachable from the container')"</pre>
+  <p>The class session does not use the Proteum window. Stop after this check.</p>
+</body>
+</html>
