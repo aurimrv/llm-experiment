@@ -37,6 +37,11 @@ directory to start that model over. Starting over repeats the model calls.
 EOF
 }
 
+rel_to_root() {
+  local path="$1"
+  printf '%s\n' "${path#"$ROOT"/}"
+}
+
 program_dir_for() {
   local student="$1"
   local exec_name="$2"
@@ -171,16 +176,18 @@ already_executed() {
 run_model() {
   local provider="$1"
   local model="$2"
-  local program json
+  local program json program_rel json_rel
   program="$(program_dir_for "$STUDENT" "$EXEC_NAME" "$model")"
   json="$(json_for "$program" "$provider" "$model")"
+  program_rel="$(rel_to_root "$program")"
+  json_rel="$(rel_to_root "$json")"
 
   echo "=== [$EXEC_NAME] $provider $model ==="
   ensure_program "$program" || return 1
 
   echo "=== [$model] ask equivalence ==="
   if ! scripts/container.sh python scripts/02-ask-equivalence.py \
-      --mutants-dir "$program/mutants" \
+      --mutants-dir "$program_rel/mutants" \
       --session "$SESSION" \
       --provider "$provider" \
       --model "$model" \
@@ -191,8 +198,8 @@ run_model() {
 
   echo "=== [$model] export results ==="
   if ! scripts/container.sh python scripts/03-export-results.py \
-      --program "$program" \
-      --json "$json" \
+      --program "$program_rel" \
+      --json "$json_rel" \
       --session "$SESSION" \
       --out testset < /dev/null; then
     echo "!!! [$model] export failed" >&2
@@ -206,9 +213,9 @@ run_model() {
   else
     echo "=== [$model] run test set ==="
     if ! scripts/container.sh python scripts/04-run-testset.py \
-        --program "$program" \
+        --program "$program_rel" \
         --session "$SESSION" \
-        --testset "$program/testset" < /dev/null; then
+        --testset "$program_rel/testset" < /dev/null; then
       echo "!!! [$model] test execution failed" >&2
       return 1
     fi
@@ -216,7 +223,7 @@ run_model() {
 
   echo "=== [$model] mutant status ==="
   if ! scripts/container.sh python scripts/05-report-mutant-status.py \
-      --program "$program" \
+      --program "$program_rel" \
       --session "$SESSION" < /dev/null; then
     echo "!!! [$model] status report failed" >&2
     return 1

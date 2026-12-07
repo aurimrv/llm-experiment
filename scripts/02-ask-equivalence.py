@@ -468,6 +468,17 @@ def interpret_answer(payload: dict) -> tuple[bool, str, str]:
     return equivalent, stdin, rationale
 
 
+def initial_messages(mutant_id: int, original: str, mutant: str) -> list[dict[str, str]]:
+    return [
+        {"role": "system", "content": SYSTEM_PROMPT},
+        {"role": "user", "content": user_prompt(mutant_id, original, mutant, source_diff(original, mutant, mutant_id))},
+    ]
+
+
+def snapshot_messages(messages: list[dict[str, str]]) -> list[dict[str, str]]:
+    return [{"role": item["role"], "content": item["content"]} for item in messages]
+
+
 def user_prompt(mutant_id: int, original: str, mutant: str, diff: str) -> str:
     shown_diff = diff.rstrip() if diff.strip() else "(no textual difference)"
     return (
@@ -636,15 +647,21 @@ def output_path(args: argparse.Namespace, settings: Settings) -> Path:
     return program_dir / "result" / f"{settings.provider}__{model_name}.jsonl"
 
 
-def ask_one(client: ChatClient, mutant_id: int, original: str, mutant: str) -> tuple[str, bool, dict]:
-    messages = [
-        {"role": "system", "content": SYSTEM_PROMPT},
-        {"role": "user", "content": user_prompt(mutant_id, original, mutant, source_diff(original, mutant, mutant_id))},
-    ]
-    raw, usage = client.complete(messages)
+def ask_one(
+    client: ChatClient, mutant_id: int, original: str, mutant: str
+) -> tuple[str, bool, dict, list[dict]]:
+    messages = initial_messages(mutant_id, original, mutant)
+    exchanges: list[dict] = []
+    try:
+        raw, usage = client.complete(messages)
+    except (APIError, FatalAPIError) as exc:
+        exchanges.append({"input": snapshot_messages(messages), "output": None, "error": str(exc)})
+        exc.exchanges = exchanges
+        raise
+    exchanges.append({"input": snapshot_messages(messages), "output": raw})
     try:
         interpret_answer(extract_json_object(raw))
-        return raw, False, usage
+        return raw, False, usage, exchanges
     except ValueError:
         repair = (
             "The previous reply was not one JSON object with keys equivalent, stdin, and rationale. "
@@ -652,8 +669,28 @@ def ask_one(client: ChatClient, mutant_id: int, original: str, mutant: str) -> t
         )
         messages.append({"role": "assistant", "content": raw[:8000]})
         messages.append({"role": "user", "content": repair})
-        repaired, repair_usage = client.complete(messages)
-        return repaired, True, add_usage(usage, repair_usage)
+        sent = snapshot_messages(messages)
+        try:
+            repaired, repair_usage = client.complete(messages)
+        except (APIError, FatalAPIError) as exc:
+            exchanges.append({"input": sent, "output": None, "error": str(exc)})
+            exc.exchanges = exchanges
+            raise
+        exchanges.append({"input": sent, "output": repaired})
+        return repaired, True, add_usage(usage, repair_usage), exchanges
+
+
+def write_llm_log(program_dir: Path, settings: Settings, mutant_id: int, exchanges: list[dict]) -> None:
+    directory = program_dir / "llm-logs"
+    directory.mkdir(parents=True, exist_ok=True)
+    record = {
+        "mutant_id": mutant_id,
+        "provider": settings.provider,
+        "model": settings.model,
+        "exchanges": exchanges,
+    }
+    path = directory / f"muta{mutant_id}.json"
+    path.write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 def row_base(settings: Settings, mutant_id: int, api_seconds: float) -> dict:
@@ -717,6 +754,7 @@ def run_sweep(args: argparse.Namespace, settings: Settings) -> int:
         f"pending={len(pending)} already_done={len(mutant_ids) - len(pending)}"
     )
     eprint(f"output={destination}")
+    eprint(f"llm-logs={destination.parent.parent / 'llm-logs'}")
     if not pending:
         eprint("nothing to do")
         return 0
@@ -730,11 +768,31 @@ def run_sweep(args: argparse.Namespace, settings: Settings) -> int:
             mutant = mutant_path.read_text(encoding="utf-8")
             started = time.monotonic()
             try:
-                raw, repaired, usage = ask_one(client, mutant_id, original, mutant)
-            except FatalAPIError:
+                raw, repaired, usage, exchanges = ask_one(client, mutant_id, original, mutant)
+            except FatalAPIError as exc:
+                logged = getattr(exc, "exchanges", None)
+                if not logged:
+                    logged = [
+                        {
+                            "input": initial_messages(mutant_id, original, mutant),
+                            "output": None,
+                            "error": str(exc),
+                        }
+                    ]
+                write_llm_log(destination.parent.parent, settings, mutant_id, logged)
                 raise
             except APIError as exc:
                 api_seconds = time.monotonic() - started
+                logged = getattr(exc, "exchanges", None)
+                if not logged:
+                    logged = [
+                        {
+                            "input": initial_messages(mutant_id, original, mutant),
+                            "output": None,
+                            "error": str(exc),
+                        }
+                    ]
+                write_llm_log(destination.parent.parent, settings, mutant_id, logged)
                 row = row_base(settings, mutant_id, api_seconds)
                 row.update(
                     {
@@ -755,6 +813,7 @@ def run_sweep(args: argparse.Namespace, settings: Settings) -> int:
                 continue
 
             api_seconds = time.monotonic() - started
+            write_llm_log(destination.parent.parent, settings, mutant_id, exchanges)
             row = row_base(settings, mutant_id, api_seconds)
             row["raw_response"] = raw
             row["repair_used"] = repaired

@@ -154,7 +154,7 @@ scripts/container.sh bash
 scripts/container.sh --build bash
 ```
 
-`proteumim` opens the ProteumIM window on the current display. ProteumIM is `wish` plus its Tcl files. The GUI also runs `xterm` when a test case is added from the window. `scripts/container.sh` shares `DISPLAY` and the X authority file, and grants the local user access to the X server for that command. A command that only compiles or calls an API does not need a window.
+`proteumim` opens the ProteumIM window on the current display. ProteumIM is `wish` plus its Tcl files. The GUI also runs `xterm` when a test case is added from the window. Only that command shares `DISPLAY` and the X11 socket, and it grants the local user access to the X server. A command that compiles or calls an API does not mount the display.
 
 ```bash
 scripts/container.sh proteumim
@@ -239,6 +239,8 @@ scripts/container.sh python scripts/02-ask-equivalence.py \
 ```
 
 Results go to `<program>/result/<provider>__<model>.jsonl`, beside that program's `mutants` directory. For factorial that is `programs/<student-id>/<exec>/factorial-<model>/result/`. `--out` chooses another file. Mutant ids already in the file are skipped, so a stopped run resumes instead of calling the model twice.
+
+Each mutant also gets `llm-logs/muta<N>.json` in the program directory. `exchanges` lists every call. `input` is the system and user messages sent, and `output` is the model reply. A repair request is a second exchange. An API failure stores the input, `output` null, and the error text.
 
 Each line includes a `usage` object. `input_tokens` and `output_tokens` are the provider counts. `cost_usd` is the amount OpenRouter charged, in credits. `input_cost_usd` and `output_cost_usd` are the upstream prompt and completion charges when OpenRouter reports that split. A repair call adds its tokens and cost to the first call. Ollama rows use the local token counts and a cost of zero. A failed call stores nulls in `usage`.
 

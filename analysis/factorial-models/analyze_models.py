@@ -582,10 +582,8 @@ def main() -> None:
     parser.add_argument(
         "--hand",
         type=Path,
-        default=Path(
-            "/home/auri/.cursor/projects/home-auri-Projects-llm-experiment/attachments/"
-            "70813124-68d7-4097-b714-92c54ac00be6/FACTORIAL-mutant-status.csv"
-        ),
+        default=ROOT / "analysis" / "factorial-models" / "data" / "hand-equivalents.csv",
+        help="hand classification CSV with mutant_number and status columns",
     )
     args = parser.parse_args()
     hand = load_hand(args.hand)

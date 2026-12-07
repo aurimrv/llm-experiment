@@ -1,6 +1,6 @@
 ollama,qwen3.5:9b
 ollama,qwen3.5:4b
-ollama,ollama,ministral-3:8b
+ollama,ministral-3:8b
 ollama,ministral-3:3b
 ollama,nemotron-3-nano:4b
 ollama,phi3.5:3.8b

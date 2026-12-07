@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Build (when needed) and run a command in the experiment container.
-# The repository is mounted at /work. The host display is shared so
-# `proteumim` can open its Tcl/Tk window.
+# The repository is mounted at /work. The host display is shared only
+# when the command is `proteumim`, so a command-line run does not need
+# an X11 socket.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -24,8 +25,13 @@ if [ "$build" = 1 ] || ! docker image inspect llm-experiment >/dev/null 2>&1; th
     docker compose build
 fi
 
+display_args=()
 if [ "${1:-}" = "proteumim" ]; then
     xhost +SI:localuser:"$(id -un)" >/dev/null 2>&1 || true
+    display_args=(
+        -v /tmp/.X11-unix:/tmp/.X11-unix
+        -v "${XAUTHORITY}:/tmp/.Xauthority:ro"
+    )
 fi
 
 tty_args=()
@@ -35,5 +41,6 @@ fi
 
 exec docker compose run --rm \
     "${tty_args[@]}" \
+    "${display_args[@]}" \
     --user "$(id -u):$(id -g)" \
     experiment "$@"
