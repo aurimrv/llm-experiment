@@ -1,0 +1,836 @@
+mutant_number,operator,status,input,original_output,mutant_output,input_tokens,output_tokens,input_cost,output_cost,time_spent
+0,u-Cccr,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",561,48,0.0,0.0,10.577
+1,u-Cccr,killed,"0
+","Input a number followed by a return: 1
+","Input a number followed by a return: Error!
+",577,62,0.0,0.0,18.969
+2,u-Cccr,invalid_test,"1
+","Input a number followed by a return: 1
+","Input a number followed by a return: 1
+",567,138,0.0,0.0,33.481
+3,u-Cccr,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",531,367,0.0,0.0,78.997
+4,u-CCDL,killed,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: 1
+",571,82,0.0,0.0,20.407
+5,u-CCDL,invalid_test,"1
+","Input a number followed by a return: 1
+","Input a number followed by a return: 1
+",561,69,0.0,0.0,17.677
+6,u-Ccsr,killed,"-5
+","Input a number followed by a return: Error!
+","Input a number followed by a return: 1
+",574,79,0.0,0.0,19.863
+7,u-Ccsr,killed,"-5
+","Input a number followed by a return: Error!
+","Input a number followed by a return: 1
+",574,63,0.0,0.0,16.374
+8,u-Ccsr,killed,"-5
+","Input a number followed by a return: Error!
+","Input a number followed by a return: 1
+",577,66,0.0,0.0,17.325
+9,u-Ccsr,killed,"-5
+","Input a number followed by a return: Error!
+","Input a number followed by a return: 1
+",577,69,0.0,0.0,17.678
+10,u-Ccsr,killed,"5
+","Input a number followed by a return: 120
+","Input a number followed by a return: 1
+",569,60,0.0,0.0,15.914
+11,u-Ccsr,killed,"5
+","Input a number followed by a return: 120
+","Input a number followed by a return: 1
+",569,66,0.0,0.0,17.06
+12,u-Ccsr,invalid_test,"-5
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",565,63,0.0,0.0,16.544
+13,u-Ccsr,killed,"5
+","Input a number followed by a return: 120
+","Input a number followed by a return: 0
+",565,56,0.0,0.0,15.017
+14,u-Ccsr,killed,"5
+","Input a number followed by a return: 120
+","Input a number followed by a return: 1
+",567,53,0.0,0.0,14.461
+15,u-Ccsr,invalid_test,"-5
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",567,50,0.0,0.0,13.842
+16,u-Ccsr,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",556,75,0.0,0.0,18.936
+17,u-Ccsr,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",556,73,0.0,0.0,18.798
+18,u-CRCR,killed,"-5
+","Input a number followed by a return: Error!
+","Input a number followed by a return: 1
+",576,63,0.0,0.0,16.467
+19,u-CRCR,killed,"-5
+","Input a number followed by a return: Error!
+","Input a number followed by a return: 1
+",576,63,0.0,0.0,19.802
+20,u-CRCR,killed,"5
+","Input a number followed by a return: 120
+","Input a number followed by a return: Error!
+",576,61,0.0,0.0,18.376
+21,u-CRCR,killed,"-1
+","Input a number followed by a return: Error!
+",,578,71,0.0,0.0,21.609
+22,u-CRCR,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",578,67,0.0,0.0,19.097
+23,u-CRCR,killed,"-5
+","Input a number followed by a return: Error!
+","Input a number followed by a return: 1
+",579,74,0.0,0.0,23.322
+24,u-CRCR,killed,"-5
+","Input a number followed by a return: Error!
+","Input a number followed by a return: 1
+",579,81,0.0,0.0,26.614
+25,u-CRCR,invalid_test,"-5
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",583,63,0.0,0.0,19.192
+26,u-CRCR,killed,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: 1
+",583,51,0.0,0.0,16.637
+27,u-CRCR,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",583,65,0.0,0.0,19.103
+28,u-CRCR,killed,"5
+","Input a number followed by a return: 120
+","Input a number followed by a return: 1
+",569,65,0.0,0.0,19.229
+29,u-CRCR,killed,"5
+","Input a number followed by a return: 120
+","Input a number followed by a return: 1
+",569,60,0.0,0.0,18.075
+30,u-CRCR,killed,"5
+","Input a number followed by a return: 120
+","Input a number followed by a return: 1
+",573,69,0.0,0.0,20.391
+31,u-CRCR,invalid_test,"-2147483648
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",573,82,0.0,0.0,22.629
+32,u-CRCR,invalid_test,"-2147483648
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",573,83,0.0,0.0,22.763
+33,u-CRCR,killed,"5
+","Input a number followed by a return: 120
+","Input a number followed by a return: 0
+",565,55,0.0,0.0,17.17
+34,u-CRCR,invalid_test,"-5
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",565,51,0.0,0.0,16.235
+35,u-CRCR,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",569,77,0.0,0.0,21.61
+36,u-CRCR,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",569,65,0.0,0.0,19.331
+37,u-CRCR,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",569,72,0.0,0.0,20.557
+38,u-CRCR,invalid_test,"-5
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",567,52,0.0,0.0,16.697
+39,u-CRCR,killed,"5
+","Input a number followed by a return: 120
+","Input a number followed by a return: 1
+",567,54,0.0,0.0,16.892
+40,u-CRCR,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",567,60,0.0,0.0,18.33
+41,u-CRCR,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",569,56,0.0,0.0,17.198
+42,u-CRCR,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",569,62,0.0,0.0,18.632
+43,u-CRCR,invalid_test,"-5
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",556,42,0.0,0.0,14.263
+44,u-CRCR,invalid_test,"-5
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",556,51,0.0,0.0,16.485
+45,u-CRCR,invalid_test,"-5
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",556,42,0.0,0.0,14.283
+46,u-CRCR,invalid_test,"-5
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",558,47,0.0,0.0,15.478
+47,u-CRCR,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",558,74,0.0,0.0,20.971
+48,u-OAAN,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",565,77,0.0,0.0,21.779
+49,u-OAAN,killed,"5
+","Input a number followed by a return: 120
+","Input a number followed by a return: -13
+",565,55,0.0,0.0,17.169
+50,u-OAAN,killed,"4
+","Input a number followed by a return: 24
+","Input a number followed by a return: 0
+",565,51,0.0,0.0,16.307
+51,u-OAAN,killed,"5
+","Input a number followed by a return: 120
+","Input a number followed by a return: 1
+",565,67,0.0,0.0,19.507
+52,u-OABN,killed,"3
+","Input a number followed by a return: 6
+","Input a number followed by a return: 3
+",565,66,0.0,0.0,19.344
+53,u-OABN,killed,"5
+","Input a number followed by a return: 120
+","Input a number followed by a return: 0
+",565,64,0.0,0.0,18.945
+54,u-OABN,killed,"3
+","Input a number followed by a return: 6
+","Input a number followed by a return: 0
+",565,56,0.0,0.0,17.321
+55,u-OALN,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",565,66,0.0,0.0,19.338
+56,u-OALN,killed,"5
+","Input a number followed by a return: 120
+","Input a number followed by a return: 1
+",565,89,0.0,0.0,24.087
+57,u-OARN,killed,"5
+","Input a number followed by a return: 120
+","Input a number followed by a return: 1
+",565,61,0.0,0.0,18.327
+58,u-OARN,killed,"5
+","Input a number followed by a return: 120
+","Input a number followed by a return: 0
+",565,60,0.0,0.0,20.482
+59,u-OARN,killed,"5
+","Input a number followed by a return: 120
+","Input a number followed by a return: 1
+",565,61,0.0,0.0,20.547
+60,u-OARN,killed,"5
+","Input a number followed by a return: 120
+","Input a number followed by a return: 0
+",565,60,0.0,0.0,20.343
+61,u-OARN,killed,"5
+","Input a number followed by a return: 120
+","Input a number followed by a return: 0
+",565,60,0.0,0.0,20.534
+62,u-OARN,killed,"5
+","Input a number followed by a return: 120
+","Input a number followed by a return: 1
+",565,62,0.0,0.0,20.983
+63,u-OASN,killed,"3
+","Input a number followed by a return: 6
+","Input a number followed by a return: 32
+",565,67,0.0,0.0,19.642
+64,u-OASN,killed,"3
+","Input a number followed by a return: 6
+","Input a number followed by a return: 0
+",565,53,0.0,0.0,16.841
+65,u-OCNG,killed,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: 1
+",581,71,0.0,0.0,20.362
+66,u-OCNG,killed,"3
+","Input a number followed by a return: 6
+","Input a number followed by a return: 1
+",571,72,0.0,0.0,20.473
+67,u-OEAA,anomalous,,,,,,,,
+68,u-OEAA,anomalous,,,,,,,,
+69,u-OEAA,anomalous,,,,,,,,
+70,u-OEAA,anomalous,,,,,,,,
+71,u-OEAA,anomalous,,,,,,,,
+72,u-OEAA,anomalous,,,,,,,,
+73,u-OEAA,anomalous,,,,,,,,
+74,u-OEAA,anomalous,,,,,,,,
+75,u-OEAA,anomalous,,,,,,,,
+76,u-OEAA,anomalous,,,,,,,,
+77,u-OEAA,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",565,50,0.0,0.0,16.027
+78,u-OEAA,killed,"5
+","Input a number followed by a return: 120
+",,565,57,0.0,0.0,17.635
+79,u-OEAA,invalid_test,"-5
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",565,48,0.0,0.0,15.493
+80,u-OEAA,killed,"3
+","Input a number followed by a return: 6
+","Input a number followed by a return: 12
+",565,72,0.0,0.0,20.634
+81,u-OEAA,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",565,83,0.0,0.0,22.911
+82,u-OEBA,anomalous,,,,,,,,
+83,u-OEBA,anomalous,,,,,,,,
+84,u-OEBA,anomalous,,,,,,,,
+85,u-OEBA,anomalous,,,,,,,,
+86,u-OEBA,anomalous,,,,,,,,
+87,u-OEBA,anomalous,,,,,,,,
+88,u-OEBA,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",565,55,0.0,0.0,17.085
+89,u-OEBA,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",565,98,0.0,0.0,25.889
+90,u-OEBA,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",565,67,0.0,0.0,19.41
+91,u-OESA,anomalous,,,,,,,,
+92,u-OESA,anomalous,,,,,,,,
+93,u-OESA,anomalous,,,,,,,,
+94,u-OESA,anomalous,,,,,,,,
+95,u-OESA,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",565,64,0.0,0.0,19.065
+96,u-OESA,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",565,52,0.0,0.0,16.528
+97,u-Oido,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",556,81,0.0,0.0,22.397
+98,u-OODL,killed,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: 1
+",573,70,0.0,0.0,20.109
+99,u-OODL,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",573,107,0.0,0.0,27.995
+100,u-OODL,invalid_test,"-5
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",565,72,0.0,0.0,20.617
+101,u-OODL,invalid_test,"-5
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",565,115,0.0,0.0,29.883
+102,u-OODL,invalid_test,"-5
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",561,64,0.0,0.0,20.8
+103,u-OODL,invalid_test,"-5
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",561,269,0.0,0.0,71.564
+104,u-ORAN,killed,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: 1
+",581,85,0.0,0.0,26.249
+105,u-ORAN,api_error,,,,,,,,266.106
+106,u-ORAN,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",581,98,0.0,0.0,17.443
+107,u-ORAN,killed,"-1
+","Input a number followed by a return: Error!
+",,581,63,0.0,0.0,14.151
+108,u-ORAN,killed,"-1
+","Input a number followed by a return: Error!
+",,581,51,0.0,0.0,11.744
+109,u-ORAN,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",571,76,0.0,0.0,15.179
+110,u-ORAN,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",571,56,0.0,0.0,12.826
+111,u-ORAN,invalid_test,"-5
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",571,74,0.0,0.0,14.271
+112,u-ORAN,invalid_test,"-5
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",571,73,0.0,0.0,14.283
+113,u-ORAN,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",571,275,0.0,0.0,42.271
+114,u-ORBN,killed,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: 1
+",581,65,0.0,0.0,13.079
+115,u-ORBN,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",581,94,0.0,0.0,17.173
+116,u-ORBN,killed,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: 1
+",581,71,0.0,0.0,13.755
+117,u-ORBN,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",571,58,0.0,0.0,12.533
+118,u-ORBN,killed,"2
+","Input a number followed by a return: 2
+","Input a number followed by a return: 1
+",571,61,0.0,0.0,13.137
+119,u-ORBN,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",571,369,0.0,0.0,55.426
+120,u-ORLN,killed,"-5
+","Input a number followed by a return: Error!
+","Input a number followed by a return: 1
+",581,84,0.0,0.0,16.364
+121,u-ORLN,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",581,118,0.0,0.0,21.762
+122,u-ORLN,invalid_test,"-5
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",571,62,0.0,0.0,13.464
+123,u-ORLN,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",571,113,0.0,0.0,22.723
+124,u-ORRN,killed,"-5
+","Input a number followed by a return: Error!
+","Input a number followed by a return: 1
+",581,75,0.0,0.0,16.989
+125,u-ORRN,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",581,127,0.0,0.0,26.281
+126,u-ORRN,killed,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: 1
+",581,76,0.0,0.0,17.03
+127,u-ORRN,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",581,141,0.0,0.0,28.043
+128,u-ORRN,killed,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: 1
+",581,155,0.0,0.0,29.551
+129,u-ORRN,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",571,108,0.0,0.0,22.471
+130,u-ORRN,invalid_test,"-5
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",571,60,0.0,0.0,13.588
+131,u-ORRN,invalid_test,"1
+","Input a number followed by a return: 1
+","Input a number followed by a return: 1
+",571,124,0.0,0.0,25.088
+132,u-ORRN,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",571,96,0.0,0.0,22.62
+133,u-ORRN,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",571,453,0.0,0.0,81.642
+134,u-ORSN,killed,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: 1
+",581,85,0.0,0.0,18.883
+135,u-ORSN,api_error,,,,,,,,281.687
+136,u-ORSN,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",571,90,0.0,0.0,17.732
+137,u-ORSN,invalid_test,"3
+","Input a number followed by a return: 6
+","Input a number followed by a return: 6
+",571,69,0.0,0.0,14.661
+138,u-SMTC,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",655,58,0.0,0.0,14.052
+139,u-SMTT,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",657,66,0.0,0.0,16.224
+140,u-SMVB,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",562,53,0.0,0.0,13.053
+141,u-SMVB,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",563,57,0.0,0.0,13.72
+142,u-SRSR,killed,"-5
+","Input a number followed by a return: Error!
+",,559,46,0.0,0.0,11.811
+143,u-SRSR,killed,"-1
+","Input a number followed by a return: Error!
+",,563,46,0.0,0.0,11.959
+144,u-SRSR,killed,"-5
+","Input a number followed by a return: Error!
+",Input a number followed by a return: ,570,50,0.0,0.0,12.325
+145,u-SRSR,killed,"-5
+","Input a number followed by a return: Error!
+",Input a number followed by a return: ,572,50,0.0,0.0,12.146
+146,u-SRSR,invalid_test,"-5
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",557,85,0.0,0.0,17.567
+147,u-SRSR,invalid_test,"-5
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",558,56,0.0,0.0,13.172
+148,u-SRSR,invalid_test,"-5
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",577,83,0.0,0.0,17.605
+149,u-SRSR,invalid_test,"-5
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",573,94,0.0,0.0,19.093
+150,u-SRSR,killed,"5
+","Input a number followed by a return: 120
+",Input a number followed by a return: ,544,51,0.0,0.0,12.437
+151,u-SRSR,killed,"5
+","Input a number followed by a return: 120
+",Input a number followed by a return: ,585,51,0.0,0.0,12.485
+152,u-SRSR,killed,"-1
+","Input a number followed by a return: Error!
+",Input a number followed by a return: ,540,51,0.0,0.0,12.491
+153,u-SRSR,killed,"-5
+","Input a number followed by a return: Error!
+",Input a number followed by a return: ,563,50,0.0,0.0,12.056
+154,u-SRSR,killed,"-5
+","Input a number followed by a return: Error!
+",,541,39,0.0,0.0,10.666
+155,u-SSDL,anomalous,,,,,,,,
+156,u-SSDL,killed,"-1
+","Input a number followed by a return: Error!
+","Error!
+",557,120,0.0,0.0,24.269
+157,u-SSDL,anomalous,,,,,,,,
+158,u-SSDL,anomalous,,,,,,,,
+159,u-SSDL,killed,"5
+","Input a number followed by a return: 120
+","Input a number followed by a return: 1
+",551,57,0.0,0.0,13.498
+160,u-SSDL,killed,"5
+","Input a number followed by a return: 120
+",,552,53,0.0,0.0,12.795
+161,u-SSDL,killed,"5
+","Input a number followed by a return: 120
+",,571,60,0.0,0.0,11.657
+162,u-SSDL,killed,"5
+","Input a number followed by a return: 120
+","Input a number followed by a return: 1
+",567,59,0.0,0.0,11.566
+163,u-SSDL,killed,"5
+","Input a number followed by a return: 120
+",Input a number followed by a return: ,538,50,0.0,0.0,12.236
+164,u-SSDL,killed,"5
+","Input a number followed by a return: 120
+",Input a number followed by a return: ,579,56,0.0,0.0,13.062
+165,u-SSDL,killed,"-1
+","Input a number followed by a return: Error!
+",Input a number followed by a return: ,534,44,0.0,0.0,11.344
+166,u-SSDL,killed,"-5
+","Input a number followed by a return: Error!
+",Input a number followed by a return: ,557,50,0.0,0.0,12.265
+167,u-SSDL,equivalent-trivial,,,,,,,,
+168,u-SSDL,killed,"-1
+","Input a number followed by a return: Error!
+",,534,50,0.0,0.0,12.241
+169,u-STRI,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",591,47,0.0,0.0,11.947
+170,u-STRI,killed,"-1
+","Input a number followed by a return: Error!
+",,591,214,0.0,0.0,37.945
+171,u-STRP,killed,"-1
+","Input a number followed by a return: Error!
+",,563,63,0.0,0.0,14.516
+172,u-STRP,killed,"-1
+","Input a number followed by a return: Error!
+",,567,61,0.0,0.0,13.867
+173,u-STRP,killed,"-1
+","Input a number followed by a return: Error!
+",,574,66,0.0,0.0,14.762
+174,u-STRP,killed,"-1
+","Input a number followed by a return: Error!
+",,576,54,0.0,0.0,12.667
+175,u-STRP,invalid_test,"-5
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",561,60,0.0,0.0,13.87
+176,u-STRP,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",562,62,0.0,0.0,14.209
+177,u-STRP,invalid_test,"-5
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",583,53,0.0,0.0,12.664
+178,u-STRP,invalid_test,"-5
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",577,64,0.0,0.0,14.434
+179,u-STRP,invalid_test,"-5
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",548,59,0.0,0.0,13.862
+180,u-STRP,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",591,59,0.0,0.0,13.726
+181,u-STRP,killed,"-1
+","Input a number followed by a return: Error!
+",,544,60,0.0,0.0,13.704
+182,u-STRP,killed,"-5
+","Input a number followed by a return: Error!
+",,567,54,0.0,0.0,13.333
+183,u-STRP,killed,"-1
+","Input a number followed by a return: Error!
+",,537,66,0.0,0.0,14.803
+184,u-STRP,killed,"-1
+","Input a number followed by a return: Error!
+",,546,49,0.0,0.0,12.105
+185,u-SWDD,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",608,51,0.0,0.0,12.595
+186,u-VDTR,invalid_test,"-5
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",586,62,0.0,0.0,14.183
+187,u-VDTR,killed,"-5
+","Input a number followed by a return: Error!
+",,586,58,0.0,0.0,13.698
+188,u-VDTR,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",584,57,0.0,0.0,13.643
+189,u-VDTR,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",593,58,0.0,0.0,13.645
+190,u-VDTR,killed,"-1
+","Input a number followed by a return: Error!
+",,593,52,0.0,0.0,12.894
+191,u-VDTR,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",591,54,0.0,0.0,13.018
+192,u-VDTR,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",583,74,0.0,0.0,16.129
+193,u-VDTR,invalid_test,"-5
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",583,54,0.0,0.0,13.073
+194,u-VDTR,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",581,52,0.0,0.0,12.518
+195,u-VDTR,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",581,65,0.0,0.0,15.02
+196,u-VDTR,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",581,61,0.0,0.0,14.013
+197,u-VDTR,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",579,66,0.0,0.0,14.406
+198,u-VDTR,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",577,63,0.0,0.0,14.484
+199,u-VDTR,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",577,50,0.0,0.0,12.199
+200,u-VDTR,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",575,62,0.0,0.0,14.04
+201,u-VDTR,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",568,75,0.0,0.0,16.214
+202,u-VDTR,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",568,56,0.0,0.0,12.979
+203,u-VDTR,invalid_test,"-5
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",566,57,0.0,0.0,13.375
+204,u-VLSR,anomalous,,,,,,,,
+205,u-VLSR,anomalous,,,,,,,,
+206,u-VLSR,anomalous,,,,,,,,
+207,u-VLSR,anomalous,,,,,,,,
+208,u-VLSR,anomalous,,,,,,,,
+209,u-VLSR,anomalous,,,,,,,,
+210,u-VLSR,anomalous,,,,,,,,
+211,u-VLSR,killed,"-5
+","Input a number followed by a return: Error!
+","Input a number followed by a return: 1
+",576,69,0.0,0.0,15.114
+212,u-VLSR,equivalent-trivial,,,,,,,,
+213,u-VLSR,killed,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: 1
+",581,81,0.0,0.0,16.833
+214,u-VLSR,invalid_test,"-5
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",571,59,0.0,0.0,13.65
+215,u-VLSR,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",571,101,0.0,0.0,19.726
+216,u-VLSR,invalid_test,"-5
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",567,74,0.0,0.0,15.851
+217,u-VLSR,invalid_test,"-5
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",567,66,0.0,0.0,14.432
+218,u-VLSR,invalid_test,"-5
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",567,98,0.0,0.0,19.367
+219,u-VLSR,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",567,54,0.0,0.0,12.835
+220,u-VLSR,killed,"5
+","Input a number followed by a return: 120
+","Input a number followed by a return: 625
+",567,49,0.0,0.0,12.156
+221,u-VLSR,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",567,48,0.0,0.0,11.844
+222,u-VLSR,invalid_test,"-5
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",558,61,0.0,0.0,14.312
+223,u-VLSR,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",558,92,0.0,0.0,19.17
+224,u-VLSR,invalid_test,"-5
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",556,78,0.0,0.0,16.333
+225,u-VLSR,invalid_test,"-5
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",556,80,0.0,0.0,16.814
+226,u-VTWD,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",580,52,0.0,0.0,12.685
+227,u-VTWD,killed,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: 1
+",580,52,0.0,0.0,12.564
+228,u-VTWD,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",587,67,0.0,0.0,15.122
+229,u-VTWD,killed,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: 1
+",587,354,0.0,0.0,58.812
+230,u-VTWD,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",577,57,0.0,0.0,13.254
+231,u-VTWD,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",577,59,0.0,0.0,13.733
+232,u-VTWD,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",575,64,0.0,0.0,14.218
+233,u-VTWD,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",575,50,0.0,0.0,12.261
+234,u-VTWD,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",571,61,0.0,0.0,13.849
+235,u-VTWD,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",571,52,0.0,0.0,12.408
+236,u-VTWD,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",562,67,0.0,0.0,15.0
+237,u-VTWD,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",562,55,0.0,0.0,13.127
+238,u-VVDL,invalid_test,"-1
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",575,58,0.0,0.0,13.293
+239,u-VVDL,invalid_test,"-5
+","Input a number followed by a return: Error!
+","Input a number followed by a return: Error!
+",565,71,0.0,0.0,15.332
+240,u-VVDL,killed,"5
+","Input a number followed by a return: 120
+","Input a number followed by a return: 1
+",561,51,0.0,0.0,12.392
+241,u-VVDL,killed,"5
+","Input a number followed by a return: 120
+","Input a number followed by a return: 2
+",561,82,0.0,0.0,17.553

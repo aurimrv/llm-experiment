@@ -1,0 +1,20 @@
+{
+  "mutant_id": 133,
+  "provider": "ollama",
+  "model": "qwen3.5:9b",
+  "exchanges": [
+    {
+      "input": [
+        {
+          "role": "system",
+          "content": "You judge whether a C mutant is equivalent to the original program. A mutant is equivalent only when every input produces the same stdout and the same termination as the original. If it is not equivalent, give one keyboard input on which the original program reads the input and finishes, and the mutant prints different stdout, dies from a signal, or does not finish. main does not return a value in these programs, so ignore the exit status and judge by the printed output and by whether the program finishes. Reply with one JSON object and no markdown."
+        },
+        {
+          "role": "user",
+          "content": "Original program:\n```c\nint main (void) {\n  int value, number, fat;\n  fat = 1;\n  printf (\"Input a number followed by a return: \");\n  scanf (\"%d\", &value);\n  number = value;\n  if (number >= 0) {\n    while (number > 1) {\n      fat = fat * number;\n      number--;\n    }\n    printf (\"%d\\n\", fat);\n  }\n  else\n    printf (\"Error!\\n\");\n  return 0;\n}\n```\n\nMutant 133:\n```c\nint main (void) {\n  int value, number, fat;\n  fat = 1;\n  printf (\"Input a number followed by a return: \");\n  scanf (\"%d\", &value);\n  number = value;\n  if (number >= 0) {\n    while  ( (number != 1) )  {\n      fat = fat * number;\n      number--;\n    }\n    printf (\"%d\\n\", fat);\n  }\n  else\n    printf (\"Error!\\n\");\n  return 0;\n}\n```\n\nDiff:\n```diff\n--- original\n+++ mutant_133\n@@ -5,7 +5,7 @@\n   scanf (\"%d\", &value);\n   number = value;\n   if (number >= 0) {\n-    while (number > 1) {\n+    while  ( (number != 1) )  {\n       fat = fat * number;\n       number--;\n     }\n```\n\nThe program reads a single integer from the keyboard. Use a negative integer, zero, or a positive integer, whichever exposes the mutation. Put that integer and a trailing newline in stdin. Do not include the prompt the program prints. If equivalent is true, set stdin to an empty string.\n\nReply with exactly this JSON object:\n{\"equivalent\": false, \"stdin\": \"<one integer>\\n\", \"rationale\": \"<one sentence>\"}"
+        }
+      ],
+      "output": "{\"equivalent\": false, \"stdin\": \"-1\\n\", \"rationale\": \"The original program prints 'Error!' for negative inputs while the mutant also prints 'Error!', but for input 0 the original enters the loop condition (0 > 1 is false) and skips the loop printing 1, whereas the mutant's condition (0 != 1) is true so it enters the loop, decrements number to -1, multiplies fat by 0 resulting in 0, then exits when number becomes 0 (since 0 != 1 is still true? Wait, let's re-evaluate: for input 0, original: while(0>1) false, prints fat=1. Mutant: while(0!=1) true, enters loop, fat=1*0=0, number=-1; next check (-1!=1) true, fat=0*-1=0, number=-2; infinite loop? No, number keeps decreasing. Actually for input 0, original prints 1, mutant enters infinite loop because number decreases without bound and never reaches 1. So they differ. For input -5: original prints Error, mutant prints Error. For input 1: original while(1>1) false, prints 1. Mutant while(1!=1) false, prints 1. Same. For input 2: original while(2>1) true, fat=2, number=1; loop ends, prints 2. Mutant while(2!=1) true, fat=2, number=1; loop ends, prints 2. Same. The difference is at input 0 where original prints 1 but mutant enters an infinite loop (or different behavior). Actually wait, let's trace mutant for input 0 carefully: number=0, while(0!=1) is true, enter loop: fat=1*0=0, number=-1. Next iteration: while(-1!=1) true, fat=0*-1=0, number=-2. This continues forever, never reaching number=1. So mutant hangs for input 0 while original prints 1. Thus they are not equivalent.\"}"
+    }
+  ]
+}
