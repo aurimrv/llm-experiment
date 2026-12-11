@@ -1,0 +1,20 @@
+{
+  "mutant_id": 138,
+  "provider": "ollama",
+  "model": "qwen2.5-coder:1.5b",
+  "exchanges": [
+    {
+      "input": [
+        {
+          "role": "system",
+          "content": "You judge whether a C mutant is equivalent to the original program. A mutant is equivalent only when every input produces the same stdout and the same termination as the original. If it is not equivalent, give one keyboard input on which the original program reads the input and finishes, and the mutant prints different stdout, dies from a signal, or does not finish. main does not return a value in these programs, so ignore the exit status and judge by the printed output and by whether the program finishes. Reply with one JSON object and no markdown."
+        },
+        {
+          "role": "user",
+          "content": "Original program:\n```c\nint main (void) {\n  int value, number, fat;\n  fat = 1;\n  printf (\"Input a number followed by a return: \");\n  scanf (\"%d\", &value);\n  number = value;\n  if (number >= 0) {\n    while (number > 1) {\n      fat = fat * number;\n      number--;\n    }\n    printf (\"%d\\n\", fat);\n  }\n  else\n    printf (\"Error!\\n\");\n  return 0;\n}\n```\n\nMutant 138:\n```c\nint main (void) {\n  int value, number, fat;\n  fat = 1;\n  printf (\"Input a number followed by a return: \");\n  scanf (\"%d\", &value);\n  number = value;\n  if (number >= 0) {\n     { int _PROTEUM_LOCAL_VAR_ = 1;  while (number > 1)   { FALSE_AFTER_N_INTER(2);  {\n      fat = fat * number;\n      number--;\n    }\n      }    }  printf (\"%d\\n\", fat);\n  }\n  else\n    printf (\"Error!\\n\");\n  return 0;\n}\n```\n\nDiff:\n```diff\n--- original\n+++ mutant_138\n@@ -5,11 +5,11 @@\n   scanf (\"%d\", &value);\n   number = value;\n   if (number >= 0) {\n-    while (number > 1) {\n+     { int _PROTEUM_LOCAL_VAR_ = 1;  while (number > 1)   { FALSE_AFTER_N_INTER(2);  {\n       fat = fat * number;\n       number--;\n     }\n-    printf (\"%d\\n\", fat);\n+      }    }  printf (\"%d\\n\", fat);\n   }\n   else\n     printf (\"Error!\\n\");\n```\n\nThe program reads a single integer from the keyboard. Use a negative integer, zero, or a positive integer, whichever exposes the mutation. Put that integer and a trailing newline in stdin. Do not include the prompt the program prints. If equivalent is true, set stdin to an empty string.\n\nReply with exactly this JSON object:\n{\"equivalent\": false, \"stdin\": \"<one integer>\\n\", \"rationale\": \"<one sentence>\"}"
+        }
+      ],
+      "output": "{\"equivalent\": false, \"stdin\": \"0\\n\", \"rationale\": \"The mutant prints different stdout, which is not equivalent to the original program.\"}"
+    }
+  ]
+}
