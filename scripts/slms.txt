@@ -14,4 +14,3 @@ ollama,qwen2.5-coder:0.5b,false
 ollama,phi3:mini,false
 openrouter,nvidia/nemotron-3-ultra-550b-a55b:free,false
 openrouter,meta/muse-ember-1.1:free,true
-openrouter,google/gemma-4-31b-it:free,false
