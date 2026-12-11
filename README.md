@@ -65,7 +65,8 @@ while IFS= read -r line; do
   line="${line#"${line%%[![:space:]]*}"}"
   [[ -z "$line" ]] && continue
   [[ "${line%%,*}" == "ollama" ]] || continue
-  ollama pull "${line##*,}"
+  rest="${line#*,}"
+  ollama pull "${rest%%,*}"
 done < scripts/slms.txt
 ```
 
@@ -116,7 +117,7 @@ Every model in `scripts/slms.txt`, for one execution:
 scripts/run-execution.sh --student up000000 --exec 1
 ```
 
-One model for one execution. The model name is the last column of `scripts/slms.txt`:
+One model for one execution. In `scripts/slms.txt` the model name is the second column. The third column is `true` or `false` and tells the runner whether that model must use reasoning.
 
 ```bash
 scripts/run-execution.sh --student up000000 --exec 1 --model qwen3.5:9b

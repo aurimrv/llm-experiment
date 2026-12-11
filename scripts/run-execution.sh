@@ -71,7 +71,8 @@ load_seed_reports() {
 load_catalog() {
   providers=()
   models=()
-  local line provider model field
+  reasonings=()
+  local line provider model reasoning field
   local -a fields=()
   while IFS= read -r line || [[ -n "$line" ]]; do
     line="${line%%#*}"
@@ -79,24 +80,37 @@ load_catalog() {
     line="${line#"${line%%[![:space:]]*}"}"
     line="${line%"${line##*[![:space:]]}"}"
     [[ -z "$line" ]] && continue
-    provider=""
-    model=""
     IFS=',' read -ra fields <<< "$line"
+    local -a kept=()
     for field in "${fields[@]}"; do
       field="${field#"${field%%[![:space:]]*}"}"
       field="${field%"${field##*[![:space:]]}"}"
       [[ -z "$field" ]] && continue
-      if [[ -z "$provider" ]]; then
-        provider="$field"
-      fi
-      model="$field"
+      kept+=("$field")
     done
+    if [[ ${#kept[@]} -lt 3 ]]; then
+      echo "Model list line needs provider, model, and reasoning (true or false): $line" >&2
+      return 1
+    fi
+    reasoning="${kept[${#kept[@]}-1],,}"
+    if [[ "$reasoning" != "true" && "$reasoning" != "false" ]]; then
+      echo "Reasoning must be true or false: $line" >&2
+      return 1
+    fi
+    unset 'kept[${#kept[@]}-1]'
+    provider="${kept[0]}"
+    if [[ ${#kept[@]} -ge 3 && "${kept[1]}" == "$provider" ]]; then
+      model="${kept[2]}"
+    else
+      model="${kept[1]}"
+    fi
     if [[ -z "$provider" || -z "$model" || "$provider" == "$model" ]]; then
       echo "Model list line needs a provider and a model: $line" >&2
       return 1
     fi
     providers+=("$provider")
     models+=("$model")
+    reasonings+=("$reasoning")
   done < "$MODELS_FILE"
   if [[ ${#models[@]} -eq 0 ]]; then
     echo "No models in $MODELS_FILE" >&2
@@ -107,10 +121,12 @@ load_catalog() {
 select_models() {
   selected_providers=()
   selected_models=()
+  selected_reasonings=()
   local index short slug
   if [[ -z "$ONLY_MODEL" ]]; then
     selected_providers=("${providers[@]}")
     selected_models=("${models[@]}")
+    selected_reasonings=("${reasonings[@]}")
     return 0
   fi
   for index in "${!models[@]}"; do
@@ -119,6 +135,7 @@ select_models() {
     if [[ "$ONLY_MODEL" == "${models[$index]}" || "$ONLY_MODEL" == "$slug" ]]; then
       selected_providers+=("${providers[$index]}")
       selected_models+=("${models[$index]}")
+      selected_reasonings+=("${reasonings[$index]}")
     fi
   done
   if [[ ${#selected_models[@]} -eq 0 ]]; then
@@ -176,16 +193,24 @@ already_executed() {
 run_model() {
   local provider="$1"
   local model="$2"
+  local reasoning="${3:-false}"
   local program json program_rel json_rel
   program="$(program_dir_for "$STUDENT" "$EXEC_NAME" "$model")"
   json="$(json_for "$program" "$provider" "$model")"
   program_rel="$(rel_to_root "$program")"
   json_rel="$(rel_to_root "$json")"
 
-  echo "=== [$EXEC_NAME] $provider $model ==="
+  echo "=== [$EXEC_NAME] $provider $model reasoning=$reasoning ==="
   ensure_program "$program" || return 1
 
   echo "=== [$model] ask equivalence ==="
+  if [[ "$provider" == "openrouter" ]]; then
+    export OPENROUTER_REASONING="$reasoning"
+    unset OLLAMA_THINK
+  else
+    export OLLAMA_THINK="$reasoning"
+    unset OPENROUTER_REASONING
+  fi
   if ! scripts/container.sh python scripts/02-ask-equivalence.py \
       --mutants-dir "$program_rel/mutants" \
       --session "$SESSION" \
@@ -303,7 +328,7 @@ main() {
   local index
   local -a failed=()
   for index in "${!selected_models[@]}"; do
-    if ! run_model "${selected_providers[$index]}" "${selected_models[$index]}"; then
+    if ! run_model "${selected_providers[$index]}" "${selected_models[$index]}" "${selected_reasonings[$index]}"; then
       failed+=("${selected_models[$index]}")
     fi
   done

@@ -94,7 +94,8 @@ cd llm-experiment</pre>
   line="${line#"${line%%[![:space:]]*}"}"
   [[ -z "$line" ]] &amp;&amp; continue
   [[ "${line%%,*}" == "ollama" ]] || continue
-  ollama pull "${line##*,}"
+  rest="${line#*,}"
+  ollama pull "${rest%%,*}"
 done &lt; scripts/slms.txt</pre>
       <p>On Windows, run that loop inside Ubuntu only when Ollama is installed inside Ubuntu. If Ollama is the Windows application, run <code>ollama pull</code> in PowerShell for each of these names:</p>
       <pre>qwen3.5:9b

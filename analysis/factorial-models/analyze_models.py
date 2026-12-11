@@ -39,17 +39,21 @@ def latex_escape(text: str) -> str:
 
 
 def parse_models(path: Path) -> list[dict[str, str]]:
-    """One model per line: provider, model. A repeated provider column is ignored."""
+    """One model per line: provider, model, reasoning. A repeated provider column is ignored."""
     models = []
     for line_number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
         text = line.split("#", 1)[0].strip()
         if not text:
             continue
         fields = [field.strip() for field in text.split(",") if field.strip()]
+        if fields and fields[-1].lower() in {"true", "false"}:
+            fields = fields[:-1]
+        if len(fields) >= 3 and fields[1] == fields[0]:
+            fields = [fields[0], *fields[2:]]
         if len(fields) < 2:
             raise SystemExit(f"{path}:{line_number} needs a provider and a model")
         provider = fields[0]
-        model = fields[-1]
+        model = fields[1]
         models.append({"provider": provider, "model": model, "order": str(len(models) + 1)})
     if not models:
         raise SystemExit(f"No models in {path}")

@@ -39,8 +39,17 @@ if [ -t 0 ] && [ -t 1 ]; then
     tty_args=(-it)
 fi
 
+env_args=()
+if [ -n "${OPENROUTER_REASONING:-}" ]; then
+    env_args+=(-e "OPENROUTER_REASONING=${OPENROUTER_REASONING}")
+fi
+if [ -n "${OLLAMA_THINK:-}" ]; then
+    env_args+=(-e "OLLAMA_THINK=${OLLAMA_THINK}")
+fi
+
 exec docker compose run --rm \
     "${tty_args[@]}" \
     "${display_args[@]}" \
+    "${env_args[@]}" \
     --user "$(id -u):$(id -g)" \
     experiment "$@"
