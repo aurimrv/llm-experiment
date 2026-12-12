@@ -1,0 +1,20 @@
+{
+  "mutant_id": 197,
+  "provider": "ollama",
+  "model": "qwen3.5:9b",
+  "exchanges": [
+    {
+      "input": [
+        {
+          "role": "system",
+          "content": "You judge whether a C mutant is equivalent to the original program. A mutant is equivalent only when every input produces the same stdout and the same termination as the original. If it is not equivalent, give one keyboard input on which the original program reads the input and finishes, and the mutant prints different stdout, dies from a signal, or does not finish. main does not return a value in these programs, so ignore the exit status and judge by the printed output and by whether the program finishes. Reply with one JSON object and no markdown."
+        },
+        {
+          "role": "user",
+          "content": "Original program:\n```c\nint main (void) {\n  int value, number, fat;\n  fat = 1;\n  printf (\"Input a number followed by a return: \");\n  scanf (\"%d\", &value);\n  number = value;\n  if (number >= 0) {\n    while (number > 1) {\n      fat = fat * number;\n      number--;\n    }\n    printf (\"%d\\n\", fat);\n  }\n  else\n    printf (\"Error!\\n\");\n  return 0;\n}\n```\n\nMutant 197:\n```c\nint main (void) {\n  int value, number, fat;\n  fat = 1;\n  printf (\"Input a number followed by a return: \");\n  scanf (\"%d\", &value);\n  number = value;\n  if (number >= 0) {\n    while (number > 1) {\n        (fat = (TRAP_ON_ZERO(fat) * number)) ; \n      number--;\n    }\n    printf (\"%d\\n\", fat);\n  }\n  else\n    printf (\"Error!\\n\");\n  return 0;\n}\n```\n\nDiff:\n```diff\n--- original\n+++ mutant_197\n@@ -6,7 +6,7 @@\n   number = value;\n   if (number >= 0) {\n     while (number > 1) {\n-      fat = fat * number;\n+        (fat = (TRAP_ON_ZERO(fat) * number)) ; \n       number--;\n     }\n     printf (\"%d\\n\", fat);\n```\n\nThe program reads a single integer from the keyboard. Use a negative integer, zero, or a positive integer, whichever exposes the mutation. Put that integer and a trailing newline in stdin. Do not include the prompt the program prints. If equivalent is true, set stdin to an empty string.\n\nReply with exactly this JSON object:\n{\"equivalent\": false, \"stdin\": \"<one integer>\\n\", \"rationale\": \"<one sentence>\"}"
+        }
+      ],
+      "output": "{\"equivalent\": false, \"stdin\": \"-1\\n\", \"rationale\": \"For negative input, the original program prints 'Error!' while the mutant calls TRAP_ON_ZERO on fat (which is 1) before any multiplication, potentially altering behavior or causing a trap if the macro handles zero differently, but more critically for positive inputs like 0: original prints 'Error!' because number=0 fails the >=0 check? Wait, number=0 passes >=0, then while(0>1) is false, so it prints fat=1. Mutant also prints 1. For input 2: original computes 2*1=2, mutant computes TRAP_ON_ZERO(1)*2. If TRAP_ON_ZERO(x) returns x when x!=0, they are same. But the mutation introduces a function call that might have side effects or different behavior if TRAP_ON_ZERO is defined to trap on zero. Since fat starts at 1 and number decreases, fat becomes product of numbers from input down to 2. If any intermediate fat becomes 0 (impossible since we multiply by positive numbers starting from 1), but the mutation checks fat for zero before multiplying. However, the key is that TRAP_ON_ZERO might be a macro that does something different than identity. Without definition, we assume it's a trap on zero. But fat never becomes zero in original. However, the mutation adds a function call that could change behavior if TRAP_ON_ZERO is not identity. Since the problem says to use an integer that exposes the mutation, and given the context of such mutations in testing, often TRAP_ON_ZERO is a macro that might return 0 or trap when argument is 0. But fat starts at 1 and only multiplies by numbers >=2 (since while number>1, so number goes from input down to 2), so fat never becomes 0. Thus for positive inputs, both programs should produce same output if TRAP_ON_ZERO(x) == x for x!=0. For negative input, original prints \"     \t}"
+    }
+  ]
+}
