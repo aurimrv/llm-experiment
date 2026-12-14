@@ -13,7 +13,6 @@ __pycache__/
 *.log
 *.lot
 *.out
-*.pdf
 *.run.xml
 *.synctex.gz
 *.toc

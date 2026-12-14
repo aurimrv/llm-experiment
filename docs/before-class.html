@@ -87,7 +87,7 @@ docker compose version</pre>
       <pre>git clone https://github.com/aurimrv/llm-experiment.git
 cd llm-experiment</pre>
     </li>
-    <li>Pull the local models. This download is large, on the order of several tens of gigabytes, so use a connection that can stay up. The OpenRouter model is not pulled.
+    <li>Pull the local models listed in <code>scripts/slms.txt</code>. This download is large, on the order of several tens of gigabytes, so use a connection that can stay up. Lines whose provider is <code>openrouter</code> are not pulled. Those models are <code>nvidia/nemotron-3-ultra-550b-a55b:free</code> and <code>meta/muse-ember-1.1:free</code>.
       <pre>while IFS= read -r line; do
   line="${line%%#*}"
   line="${line//$'\r'/}"
@@ -112,9 +112,8 @@ qwen2.5-coder:1.5b
 qwen2.5-coder:0.5b
 phi3:mini</pre>
     </li>
-    <li>Create an OpenRouter account and an API key. Then:
-      <pre>cp .env.example .env</pre>
-      Put the key in <code>OPENROUTER_API_KEY</code>. Leave <code>OLLAMA_BASE_URL</code> as <code>http://host.docker.internal:11434</code>.
+    <li>Copy <code>llm-experiment-configuration-files.zip</code> into the repository directory and unpack it there. The archive supplies <code>.env</code>. Do not create that file by hand.
+      <pre>unzip llm-experiment-configuration-files.zip</pre>
     </li>
     <li>Build the experiment image:
       <pre>scripts/container.sh --build true</pre>
@@ -125,7 +124,22 @@ phi3:mini</pre>
   <p>On the machine where Ollama is running, this command must list the models:</p>
   <pre>curl -fsS http://127.0.0.1:11434/api/tags</pre>
   <p>From the repository directory, this command must print <code>Ollama is reachable from the container</code>:</p>
-  <pre>scripts/container.sh python -c "from dotenv import load_dotenv; import os, urllib.request; load_dotenv('.env'); urllib.request.urlopen(os.environ['OLLAMA_BASE_URL'].rstrip('/') + '/api/tags', timeout=10); print('Ollama is reachable from the container')"</pre>
-  <p>The class session does not use the Proteum window. Stop after this check.</p>
+  <pre>scripts/container.sh python -c '
+from dotenv import load_dotenv
+import os
+import urllib.request
+load_dotenv(".env")
+url = os.environ["OLLAMA_BASE_URL"].rstrip("/") + "/api/tags"
+urllib.request.urlopen(url, timeout=10)
+print("Ollama is reachable from the container")
+'</pre>
+  <p>The class session does not use the Proteum window.</p>
+
+  <h2>6. Run the experiment</h2>
+  <p>From the repository directory, with Ollama running, replace <code>up000000</code> with your student id. <code>--exec</code> is a number from 1 to 10.</p>
+  <p>Every model in <code>scripts/slms.txt</code>, for one execution:</p>
+  <pre>scripts/run-execution.sh --student up000000 --exec 1</pre>
+  <p>One model for one execution. The model name is the second column of <code>scripts/slms.txt</code>:</p>
+  <pre>scripts/run-execution.sh --student up000000 --exec 1 --model qwen3.5:9b</pre>
 </body>
 </html>

@@ -56,7 +56,7 @@ git clone https://github.com/aurimrv/llm-experiment.git
 cd llm-experiment
 ```
 
-5. Pull the local models listed in `scripts/slms.txt`. The OpenRouter model on the last line is not pulled.
+5. Pull the local models listed in `scripts/slms.txt`. Lines whose provider is `openrouter` are not pulled. Those models are `nvidia/nemotron-3-ultra-550b-a55b:free` and `meta/muse-ember-1.1:free`.
 
 ```bash
 while IFS= read -r line; do
@@ -72,10 +72,10 @@ done < scripts/slms.txt
 
 `curl -fsS http://127.0.0.1:11434/api/tags` on the host should list those models.
 
-6. Create `.env` from the example and set `OPENROUTER_API_KEY`. `.env` is not committed. The model list includes one OpenRouter model, `nvidia/nemotron-3-ultra-550b-a55b:free`, so the key is required. Leave `OLLAMA_BASE_URL` as `http://host.docker.internal:11434`. `compose.yaml` maps that name to the host.
+6. Copy `llm-experiment-configuration-files.zip` into the repository directory and unpack it there. The archive supplies `.env`, including `OPENROUTER_API_KEY`. Do not create that file from `.env.example`.
 
 ```bash
-cp .env.example .env
+unzip llm-experiment-configuration-files.zip
 ```
 
 `LLM_PROVIDER`, `LLM_MODEL`, and `LLM_TEMPERATURE` are the defaults for a single equivalence command. `scripts/run-execution.sh` passes the provider and model for each line of `scripts/slms.txt`, so those three defaults are not what selects the class models. The other limits stay in `.env`:
@@ -102,7 +102,15 @@ scripts/container.sh --build true
 8. Confirm the container can reach Ollama:
 
 ```bash
-scripts/container.sh python -c "from dotenv import load_dotenv; import os, urllib.request; load_dotenv('.env'); urllib.request.urlopen(os.environ['OLLAMA_BASE_URL'].rstrip('/') + '/api/tags', timeout=10); print('Ollama is reachable from the container')"
+scripts/container.sh python -c '
+from dotenv import load_dotenv
+import os
+import urllib.request
+load_dotenv(".env")
+url = os.environ["OLLAMA_BASE_URL"].rstrip("/") + "/api/tags"
+urllib.request.urlopen(url, timeout=10)
+print("Ollama is reachable from the container")
+'
 ```
 
 The class run does not need the Proteum window. `proteumim` is documented below for inspection only.
