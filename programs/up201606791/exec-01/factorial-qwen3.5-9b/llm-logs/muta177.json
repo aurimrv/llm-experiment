@@ -1,0 +1,20 @@
+{
+  "mutant_id": 177,
+  "provider": "ollama",
+  "model": "qwen3.5:9b",
+  "exchanges": [
+    {
+      "input": [
+        {
+          "role": "system",
+          "content": "You judge whether a C mutant is equivalent to the original program. A mutant is equivalent only when every input produces the same stdout and the same termination as the original. If it is not equivalent, give one keyboard input on which the original program reads the input and finishes, and the mutant prints different stdout, dies from a signal, or does not finish. main does not return a value in these programs, so ignore the exit status and judge by the printed output and by whether the program finishes. Reply with one JSON object and no markdown."
+        },
+        {
+          "role": "user",
+          "content": "Original program:\n```c\nint main (void) {\n  int value, number, fat;\n  fat = 1;\n  printf (\"Input a number followed by a return: \");\n  scanf (\"%d\", &value);\n  number = value;\n  if (number >= 0) {\n    while (number > 1) {\n      fat = fat * number;\n      number--;\n    }\n    printf (\"%d\\n\", fat);\n  }\n  else\n    printf (\"Error!\\n\");\n  return 0;\n}\n```\n\nMutant 177:\n```c\nint main (void) {\n  int value, number, fat;\n  fat = 1;\n  printf (\"Input a number followed by a return: \");\n  scanf (\"%d\", &value);\n  number = value;\n  if (number >= 0) {\n    while (number > 1) { UTRAP_ON_STAT();  }\n    printf (\"%d\\n\", fat);\n  }\n  else\n    printf (\"Error!\\n\");\n  return 0;\n}\n```\n\nDiff:\n```diff\n--- original\n+++ mutant_177\n@@ -5,10 +5,7 @@\n   scanf (\"%d\", &value);\n   number = value;\n   if (number >= 0) {\n-    while (number > 1) {\n-      fat = fat * number;\n-      number--;\n-    }\n+    while (number > 1) { UTRAP_ON_STAT();  }\n     printf (\"%d\\n\", fat);\n   }\n   else\n```\n\nThe program reads a single integer from the keyboard. Use a negative integer, zero, or a positive integer, whichever exposes the mutation. Put that integer and a trailing newline in stdin. Do not include the prompt the program prints. If equivalent is true, set stdin to an empty string.\n\nReply with exactly this JSON object:\n{\"equivalent\": false, \"stdin\": \"<one integer>\\n\", \"rationale\": \"<one sentence>\"}"
+        }
+      ],
+      "output": "{\"equivalent\": false, \"stdin\": \"-1\\n\", \"rationale\": \"For a negative input like -1, the original program prints 'Error!' while the mutant enters an infinite loop because the while condition (number > 1) is initially false, but if the input were positive (e.g., 5), the original computes factorial and exits, whereas the mutant hits UTRAP_ON_STAT() inside the loop causing different behavior; however, to expose the mutation clearly with a finite difference in stdout/termination, a positive number like 5 would cause the original to print 120 and terminate normally, while the mutant enters the loop and calls UTRAP_ON_STAT(), which likely causes an abnormal termination or different output, making them non-equivalent. But wait, for negative numbers, both might behave similarly? Let's re-evaluate: For number < 0, the if condition fails, so both print 'Error!' and terminate normally. For number = 0, the while loop doesn't run (0 > 1 is false), so both print fat=1. For number >= 2, the original computes factorial and prints it, while the mutant calls UTRAP_ON_STAT() in each iteration, which likely causes a trap or different behavior. So to expose the mutation, we need an input where the loop runs, i.e., number >= 2. Let's use 5: original prints 120, mutant hits UTRAP_ON_STAT(). Thus, stdin should be '5\\n'.\"}"
+    }
+  ]
+}
