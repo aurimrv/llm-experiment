@@ -1,6 +1,7 @@
 #!/usr/bin/env Rscript
 # Confirm the rank correlation between unique test cases and mutation score.
-# The Python script writes data/model-summary.csv. Run this from anywhere:
+# model-summary.csv stores one row per model. With several executions, unique_tests
+# and mutation_score are the unweighted means. Run this from anywhere:
 #   Rscript analysis/factorial-models/analyze_models.R
 
 args <- commandArgs(trailingOnly = TRUE)

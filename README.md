@@ -333,10 +333,17 @@ scripts/container.sh python scripts/05-report-mutant-status.py \
 
 For factorial that file is `programs/<student-id>/<exec>/factorial-<model>/result/FACTORIAL-mutant-status.csv`.
 
-## Compare one execution
+## Compare collected executions
 
-`analysis/factorial-models/analyze_models.py` reads one execution directory. The default is `programs/up704342/exec-01`. Pass `--programs` for another student or another repetition:
+`analysis/factorial-models/analyze_models.py` reads every complete execution under `programs/<student>/exec-XX`. It averages suggestion rate, precision, recall, mutation score, and unique tests for each model. A model that appears in one execution keeps that execution's values. The script also reads `programs/<student>/hardware-configuration.txt` and compares student means with the machine that repeated the execution.
 
 ```bash
+python3 analysis/factorial-models/analyze_models.py
+```
+
+One student, or one execution:
+
+```bash
+python3 analysis/factorial-models/analyze_models.py --programs programs/up000000
 python3 analysis/factorial-models/analyze_models.py --programs programs/up000000/exec-01
 ```

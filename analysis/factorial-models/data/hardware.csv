@@ -1,0 +1,4 @@
+student,present,cpu,memory,gpu,os,path
+up201606791,yes,"Intel(R) Core(TM) i7-14700KF (3.40 GHz), x64",32.0 GB host; 15.5 GiB Docker VM,"NVIDIA GeForce RTX 4070 Ti SUPER, 16376 MiB","Microsoft Windows [Version 10.0.26200.9974]; WSL2 Ubuntu, kernel 6.18.58.1-microsoft-standard-WSL2",programs/up201606791/hardware-configuration.txt
+up202006677,no,,,,,
+up704342,yes,11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz,31Gi,"NVIDIA GeForce RTX 3060 Laptop GPU, 6144 MB","Linux Mint 22.3, kernel 6.8.0-155-generic",programs/up704342/hardware-configuration.txt

@@ -5,9 +5,9 @@
   bar shift=0pt,
   width=\textwidth,
   height=8.2cm,
-  ylabel={Equivalent suggestions},
-  xtick={0,1,2,3,4,5,6,7,8,9,10,11,12,13},
-  xticklabels={qwen3.5:9b,qwen3.5:4b,ministral-3:8b,ministral-3:3b,nemotron-3-nano:4b,phi3.5:3.8b,granite-code:3b,deepseek-coder:1.3b,codegemma:2b,qwen2.5-coder:3b,qwen2.5-coder:1.5b,qwen2.5-coder:0.5b,phi3:mini,nemotron-3-ultra-550b-a55b:free},
+  ylabel={Mean equivalent suggestions},
+  xtick={0,1,2,3,4,5,6,7,8,9,10,11,12,13,14},
+  xticklabels={qwen3.5:9b,qwen3.5:4b,ministral-3:8b,ministral-3:3b,nemotron-3-nano:4b,phi3.5:3.8b,granite-code:3b,deepseek-coder:1.3b,codegemma:2b,qwen2.5-coder:3b,qwen2.5-coder:1.5b,qwen2.5-coder:0.5b,phi3:mini,nemotron-3-ultra-550b-a55b:free,muse-ember-1.1:free},
   x tick label style={rotate=90, anchor=east, font=\scriptsize, inner sep=1pt, yshift=-4pt},
   y tick label style={font=\scriptsize},
   label style={font=\small},
@@ -17,7 +17,30 @@
   tick align=outside,
   clip=false,
 ]
-\addplot+[bar shift=0pt] coordinates {(0,3.000000) (1,0.000000) (2,0.000000) (3,0.000000) (4,10.000000) (5,0.000000) (6,0.000000) (7,0.000000) (8,210.000000) (9,0.000000) (10,0.000000) (11,0.000000) (12,0.000000) (13,16.000000)};
+\addplot+[
+  bar shift=0pt,
+  error bars/.cd,
+  y dir=both,
+  y explicit,
+  error bar style={thin}
+] table[x=x,y=y,y error minus=minus,y error plus=plus] {
+x y minus plus
+0 0.750000 0.750000 1.500000
+1 0.000000 0.000000 0.000000
+2 0.000000 0.000000 0.000000
+3 0.000000 0.000000 0.000000
+4 22.400000 22.400000 44.707941
+5 0.000000 0.000000 0.000000
+6 0.000000 0.000000 0.000000
+7 0.000000 0.000000 0.000000
+8 210.000000 0.000000 0.000000
+9 0.000000 0.000000 0.000000
+10 0.000000 0.000000 0.000000
+11 0.000000 0.000000 0.000000
+12 0.000000 0.000000 0.000000
+13 6.666667 6.666667 8.082904
+14 15.000000 1.000000 1.000000
+};
 \addplot[
   only marks,
   mark=none,
@@ -28,11 +51,11 @@
   every node near coord/.append style={font=\tiny, rotate=90, anchor=west, inner sep=1.5pt, yshift=5pt, fill=white, fill opacity=0.9, text opacity=1},
 ] table[x=x,y=y,meta=label] {
 x y label
-0 3.000000 {3}
+0 2.250000 {0.750}
 1 0.000000 {0}
 2 0.000000 {0}
 3 0.000000 {0}
-4 10.000000 {10}
+4 67.107941 {22.400}
 5 0.000000 {0}
 6 0.000000 {0}
 7 0.000000 {0}
@@ -41,7 +64,8 @@ x y label
 10 0.000000 {0}
 11 0.000000 {0}
 12 0.000000 {0}
-13 16.000000 {16}
+13 14.749570 {6.667}
+14 16.000000 {15}
 };
 \end{axis}
 \end{tikzpicture}

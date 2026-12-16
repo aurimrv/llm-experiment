@@ -1,2 +1,3 @@
-x,y,rho,n
-unique_tests,mutation_score,0.7627740024,14
+scope,x,y,rho,n
+model_means,unique_tests,mutation_score,0.8158213499,15
+within_execution_mean,unique_tests,mutation_score,0.7619051505,5

@@ -5,14 +5,14 @@
   bar shift=0pt,
   width=\textwidth,
   height=8.2cm,
-  ylabel={Precision},
-  xtick={0,1,2,3},
-  xticklabels={qwen3.5:9b,nemotron-3-nano:4b,codegemma:2b,nemotron-3-ultra-550b-a55b:free},
+  ylabel={Mean precision},
+  xtick={0,1,2,3,4},
+  xticklabels={qwen3.5:9b,nemotron-3-nano:4b,codegemma:2b,nemotron-3-ultra-550b-a55b:free,muse-ember-1.1:free},
   x tick label style={rotate=90, anchor=east, font=\scriptsize, inner sep=1pt, yshift=-4pt},
   y tick label style={font=\scriptsize},
   label style={font=\small},
   ymin=0,
-  ymax=1.160000,
+  ymax=1.177691,
   enlarge x limits=0.08,
   tick align=outside,
   clip=false,
@@ -26,9 +26,10 @@
 ] table[x=x,y=y,y error minus=minus,y error plus=plus] {
 x y minus plus
 0 1.000000 0.561497 0.000000
-1 0.500000 0.263407 0.263407
-2 0.080952 0.029797 0.044853
-3 1.000000 0.193608 0.000000
+1 0.299020 0.284229 0.284229
+2 0.080952 0.000000 0.000000
+3 1.000000 0.000000 0.000000
+4 0.979167 0.036084 0.036084
 };
 \addplot[
   only marks,
@@ -41,9 +42,10 @@ x y minus plus
 ] table[x=x,y=y,meta=label] {
 x y label
 0 1.000000 {1}
-1 0.763407 {0.500}
-2 0.125805 {0.081}
+1 0.583249 {0.299}
+2 0.080952 {0.081}
 3 1.000000 {1}
+4 1.015251 {0.979}
 };
 \end{axis}
 \end{tikzpicture}

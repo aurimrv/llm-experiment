@@ -17,87 +17,156 @@
 
 \section{Question and data}
 
-Fourteen models judged the unit mutants of \texttt{factorial.c}. Thirteen ran through Ollama and one, \texttt{nvidia/nemotron-3-ultra-550b-a55b:free}, ran through OpenRouter. The list is \texttt{scripts/slms.txt}. The repeated provider field on the Ministral 8B line is read as provider \texttt{ollama} and model \texttt{ministral-3:8b}.
+The catalog \texttt{scripts/slms.txt} lists 15 models. 13 use Ollama. 2 use OpenRouter: nvidia/nemotron-3-ultra-550b-a55b:free, meta/muse-ember-1.1:free.
 
-Each model has a directory \texttt{programs/up704342/exec-01/factorial-<model>}. The equivalence CSV in \texttt{result/} supplies the model status of every mutant. The newest \texttt{FACTORIAL\_*.lst} report supplies the Proteum mutation score after that model's test set was executed. The files in \texttt{testset/} are the test cases exported from the model.
+The collected data contain 69 complete model executions from 3 students and 5 execution directories. A complete execution has an equivalence CSV in \texttt{result/} and a Proteum report \texttt{FACTORIAL\_*.lst} written after the test set ran. The prepared-session report \texttt{FACTORIAL\_20261120-201401.lst} is left out of the score. Results live in \texttt{programs/<student>/exec-XX/factorial-<model>}. A hardware description, when the student supplied one, is \texttt{programs/<student>/hardware-configuration.txt}.
 
-The hand classification marks 19 of 242 mutants equivalent: 2, 3, 5, 100, 111, 112, 123, 131, 136, 137, 167, 193, 197, 199, 200, 202, 203, 212, 231. Two of those, 167, 212, were removed by trivial compiler equivalence before a model was asked, so the models could judge 17 hand-equivalent mutants. Thirty further mutants are anomalous and were also withheld. A suggestion is a mutant whose model status is \texttt{equivalent}. Statuses \texttt{equivalent-trivial} and \texttt{anomalous} are not model suggestions.
+up201606791 completed exec-01 (13 models). Catalog models absent from every execution in that directory: nemotron-3-ultra-550b-a55b:free, muse-ember-1.1:free. up202006677 completed exec-01 (11 models). Catalog models absent from every execution in that directory: qwen3.5:9b, ministral-3:8b, nemotron-3-ultra-550b-a55b:free, muse-ember-1.1:free. up704342 completed exec-01 (15 models), exec-02 (15 models), exec-03 (15 models). The OpenRouter models ran only in up704342. Those calls leave the machine and use the provider's hardware. The local video card is the device that runs the Ollama models.
 
-The suggestion rate is the number of suggestions divided by the 210 mutants the model was asked to judge. Precision is the number of those suggestions that are in the hand-equivalent set, divided by the number of suggestions. The Wilson 95\% interval is reported for both proportions. Recall, reported alongside precision, is the fraction of the 17 judged hand-equivalent mutants that the model suggested. The mutation score is the value Proteum printed. It equals the mutants killed by the executed test set divided by the mutants that remain after anomalous and Proteum-equivalent mutants are removed. Unique test cases are distinct keyboard and command-line inputs in \texttt{testset/}.
+The hand classification marks 19 of 242 mutants equivalent: 2, 3, 5, 100, 111, 112, 123, 131, 136, 137, 167, 193, 197, 199, 200, 202, 203, 212, 231. Mutants withheld as \texttt{equivalent-trivial} in every collected execution: 167, 212. The models could judge 17 hand-equivalent mutants. Thirty further mutants are anomalous and were also withheld. A suggestion is a mutant whose model status is \texttt{equivalent}. Statuses \texttt{equivalent-trivial} and \texttt{anomalous} are not model suggestions.
+
+The suggestion rate of one execution is its suggestions divided by the mutants that execution submitted. Each included execution submitted 210 mutants to the model. Precision is the number of suggestions that are in the hand-equivalent set, divided by the number of suggestions. Recall is the fraction of the judged hand-equivalent mutants that the execution suggested. The mutation score is the value Proteum printed. It equals the mutants killed by the executed test set divided by the mutants that remain after anomalous and Proteum-equivalent mutants are removed. Unique test cases are distinct keyboard and command-line inputs in \texttt{testset/}. The model mean gives every execution the same weight, so a student who repeated the execution contributes one value per repetition. A model that was run once keeps that execution's value. When a model has one execution, the interval on its suggestion rate and its precision is a 95\% Wilson interval. When it has more than one execution, the interval drawn on the figure is one sample standard deviation around the mean. Precision averages the executions that suggested at least one equivalent mutant.
 
 \section{Equivalence suggestions}
 
-The models suggested between 0 and 210 equivalent mutants. codegemma:2b (ollama) suggested the most, 210 (100.0\% of the mutants it judged). deepseek-coder:1.3b (ollama) suggested the fewest, 0. Figure~\ref{fig:suggestions} shows the counts, with the value printed on each bar. The rate and its Wilson interval are in Table~\ref{tab:summary} and Figure~\ref{fig:rate}.
+The models suggested between 0 and 210 equivalent mutants on average. codegemma:2b (ollama) suggested the most, 210 (100.0\% of the mutants it judged). deepseek-coder:1.3b (ollama) suggested the fewest, 0. Figure~\ref{fig:suggestions} shows the counts. The rate is in Table~\ref{tab:summary} and Figure~\ref{fig:rate}.
 
 \begin{figure}[ht]
 \centering
 \input{figures/suggestion-count.tex}
-\caption{Equivalent mutants suggested by each model. The number on each bar is the suggestion count.}
+\caption{Mean number of equivalent mutants suggested across executions. The number on each bar is the mean. The interval is one sample standard deviation when two or more executions exist.}
 \label{fig:suggestions}
 \end{figure}
 
 \begin{figure}[ht]
 \centering
 \input{figures/suggestion-rate.tex}
-\caption{Suggestion rate among the mutants submitted to the model. The number on each bar is the rate. The intervals are 95\% Wilson intervals, and each number sits above its interval.}
+\caption{Mean suggestion rate across executions. The number on each bar is the mean. The interval is a 95\% Wilson interval when the model has one execution, and one sample standard deviation when it has more.}
 \label{fig:rate}
 \end{figure}
 
 \section{Precision against the hand classification}
 
-The highest precision is 100.0\%, shared by nemotron-3-ultra-550b-a55b:free (openrouter) (16 of 16, recall 94.1\%); qwen3.5:9b (ollama) (3 of 3, recall 17.6\%). Precision is undefined for qwen3.5:4b, ministral-3:8b, ministral-3:3b, phi3.5:3.8b, granite-code:3b, deepseek-coder:1.3b, qwen2.5-coder:3b, qwen2.5-coder:1.5b, qwen2.5-coder:0.5b, phi3:mini because those models suggested no equivalent mutant.
+The highest mean precision is 100.0\%, shared by nemotron-3-ultra-550b-a55b:free (openrouter) (mean 6.7 true positives out of mean 6.7 suggestions, mean recall 39.2\%, precision averaged over 3 executions that made a suggestion); qwen3.5:9b (ollama) (mean 0.8 true positives out of mean 0.8 suggestions, mean recall 4.4\%, precision averaged over 1 execution that made a suggestion). Precision is undefined for qwen3.5:4b, ministral-3:8b, ministral-3:3b, phi3.5:3.8b, granite-code:3b, deepseek-coder:1.3b, qwen2.5-coder:3b, qwen2.5-coder:1.5b, qwen2.5-coder:0.5b, phi3:mini because those models suggested no equivalent mutant.
 
-A high suggestion count is not a high precision. A model that calls every judged mutant equivalent records a suggestion rate of 100\% and a precision equal to the prevalence of hand-equivalent mutants in that judged set. Figure~\ref{fig:precision} shows the defined precisions.
+A high suggestion count is a different quantity from a high precision. A model that calls every judged mutant equivalent records a suggestion rate of 100\% and a precision equal to the prevalence of hand-equivalent mutants in that judged set. Figure~\ref{fig:precision} shows the defined precisions.
 
 \begin{figure}[ht]
 \centering
 \input{figures/precision.tex}
-\caption{Precision of equivalent suggestions against the hand classification. The number on each bar is the precision. The intervals are 95\% Wilson intervals. Models with no suggestions are omitted.}
+\caption{Mean precision of equivalent suggestions against the hand classification. The number on each bar is the mean. The interval is a 95\% Wilson interval when one execution made a suggestion, and one sample standard deviation when several did. Models with no suggestions are omitted.}
 \label{fig:precision}
 \end{figure}
 
+The hand file includes mutants 197 and 203. Both are operator \texttt{u-VDTR} and replace an operand with \texttt{TRAP\_ON\_ZERO} applied to \texttt{fat}. Keyboard input 42 overflows the 32-bit factorial and the original program prints 0, so that input can kill both mutants. Precision in this report follows the hand file, and a suggestion of either mutant counts as a true positive.
+
 \section{Mutation score}
 
-After each model's test set was executed, Proteum's mutation score ranged from 0.243 to 0.929. The highest score is ministral-3:8b (ollama), with 15 mutants still alive. Figure~\ref{fig:score} orders the models by that score. The score already excludes the 30 anomalous mutants and the 2 mutants Proteum holds as equivalent, so it is computed from the mutants the test set killed.
+The mean mutation score ranged from 0.243 to 0.933. The highest is muse-ember-1.1:free (openrouter), 0.933 (the same value on every execution), with 14 mutants still alive on average. Figure~\ref{fig:score} orders the models by that score. The score already excludes the anomalous mutants and the mutants Proteum holds as equivalent.
 
 \begin{figure}[ht]
 \centering
 \input{figures/mutation-score.tex}
-\caption{Proteum mutation score after executing the test set generated by each model. The number on each bar is the score.}
+\caption{Mean Proteum mutation score across executions. The number on each bar is the mean. The interval is one sample standard deviation when two or more executions exist.}
 \label{fig:score}
 \end{figure}
 
-\subsection{Alive mutants that separate the two highest scores}
-
-ministral-3:8b (ollama) left 15 mutants alive: 2, 3, 5, 100, 111, 112, 123, 131, 136, 137, 193, 199, 200, 202, and 231. nemotron-3-ultra-550b-a55b:free (openrouter) left those same 15 alive and also left 197 and 203 alive. Both extra mutants are operator \texttt{u-VDTR}. They replace an operand with \texttt{TRAP\_ON\_ZERO} applied to \texttt{fat}: mutant 197 in the multiplication, and mutant 203 in the printed value. The two extra kills are the whole gap between the scores 0.929 and 0.919.
-
-Ministral's test set killed both. Proteum records the killing input as test case 6, which is test case \#7 in the test-case report. The keyboard input is 42. For that input the factorial overflows a 32-bit \texttt{int} and the original program prints 0, so \texttt{TRAP\_ON\_ZERO} fires. A test that produces this difference shows that mutants 197 and 203 differ from the original.
-
-An overflowing factorial prints 0 when the factorial contains at least 32 factors of two. Input 12 still fits and prints 479001600. Inputs 13 through 33 overflow and print a nonzero wrapped value, including 1932053504 for 13 and $-2147483648$ for 32 and 33. From 34 upward, including 42, the program prints 0.
-
-The hand file lists 197 and 203 as equivalent, together with the 15 mutants that stayed alive for both models. The precision and recall in this report follow that file. Under it, the OpenRouter model suggested both mutants were equivalent, so both count as true positives. The killing input shows those two hand labels disagree with the execution. Mutants 167 and 212 are also hand-equivalent, and they are absent from both alive sets because Proteum already holds them as the two trivial equivalents. The OpenRouter session was later updated so the 17 mutants above are marked equivalent; the score in Figure~\ref{fig:score} is the score from the report written when those 17 were still alive.
-
 \section{Unique test cases}
 
-The exported test sets contain between 1 and 9 distinct inputs. nemotron-3-nano:4b (ollama) produced the largest set. Figure~\ref{fig:tests} shows the counts, with the value printed on each bar. Across the 14 models, the Spearman rank correlation between the number of unique test cases and the mutation score is 0.763. Figure~\ref{fig:scatter} plots the two quantities. The association is descriptive: each model contributes one pair, and the test inputs are not a random sample.
+The exported test sets contain between 1 and 10 distinct inputs on average. muse-ember-1.1:free (openrouter) produced the largest set. Across the 15 models, the Spearman rank correlation between the mean number of unique test cases and the mean mutation score is 0.816. Each model contributes one pair. The mean of the Spearman correlations computed inside each execution is 0.762 (5 executions). Figure~\ref{fig:tests} shows the counts. Figure~\ref{fig:scatter} plots the two quantities. The association is descriptive: each model contributes one pair, and the test inputs are not a random sample.
 
 \begin{figure}[ht]
 \centering
 \input{figures/unique-tests.tex}
-\caption{Distinct test inputs exported for each model. The number on each bar is the count.}
+\caption{Mean number of distinct test inputs across executions. The number on each bar is the mean. The interval is one sample standard deviation when two or more executions exist.}
 \label{fig:tests}
 \end{figure}
 
 \begin{figure}[ht]
 \centering
 \input{figures/score-vs-tests.tex}
-\caption{Mutation score against the number of unique test cases.}
+\caption{Mutation score against the number of unique test cases. Each point is one model, using the mean of its executions.}
 \label{fig:scatter}
 \end{figure}
 
+\section{Hardware}
+
+Each student directory can contain \texttt{hardware-configuration.txt}. Table~\ref{tab:machines} records the processor, memory, video, and operating system that were written down. Figure~\ref{fig:hardware} plots every execution, with the mark showing the student.
+
+\begin{table}[ht]
+\centering
+\caption{Machines recorded with the collected executions.}
+\label{tab:machines}
+\scriptsize
+\begin{tabular}{@{}lp{3.4cm}p{3.2cm}p{3.6cm}p{3.4cm}@{}}
+\toprule
+Student & Processor & Memory & Video & System \\
+\midrule
+up201606791 & Intel(R) Core(TM) i7-14700KF (3.40 GHz), x64 & 32.0 GB host; 15.5 GiB Docker VM & NVIDIA GeForce RTX 4070 Ti SUPER, 16376 MiB & Microsoft Windows [Version 10.0.26200.9974]; WSL2 Ubuntu, kernel 6.18.58.1-microsoft-standard-WSL2 \\
+up202006677 & hardware file absent &  &  &  \\
+up704342 & 11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz & 31Gi & NVIDIA GeForce RTX 3060 Laptop GPU, 6144 MB & Linux Mint 22.3, kernel 6.8.0-155-generic \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\input{figures/score-by-student.tex}
+\caption{Mutation score and unique test cases for every execution. The mark is the student directory.}
+\label{fig:hardware}
+\end{figure}
+
+\subsection{Time}
+
+The median total \texttt{time\_spent} is 121 seconds on up201606791 (13 model executions); 1182 seconds on up202006677 (11 model executions); 915 seconds on up704342 (45 model executions). For the 13 models with \texttt{time\_spent} on at least two students, the slower student mean divided by the faster student mean ranges from 1.6 to 157.2. Table~\ref{tab:time} lists that ratio. The seconds are the mean, over that student's executions, of the sum of \texttt{time\_spent} in the equivalence CSV.
+
+\begin{table}[ht]
+\centering
+\caption{Mean total \texttt{time\_spent} by student. The ratio is the slower mean divided by the faster mean.}
+\label{tab:time}
+\scriptsize
+\begin{tabular}{@{}lrlrlr@{}}
+\toprule
+Model & Faster student & Fast (s) & Slower student & Slow (s) & Ratio \\
+\midrule
+granite-code:3b & up201606791 & 84 & up704342 & 13154 & 157.2 \\
+qwen2.5-coder:3b & up201606791 & 48 & up202006677 & 1364 & 28.6 \\
+qwen3.5:4b & up201606791 & 244 & up704342 & 5540 & 22.7 \\
+qwen2.5-coder:1.5b & up201606791 & 44 & up202006677 & 893 & 20.5 \\
+codegemma:2b & up201606791 & 53 & up202006677 & 944 & 17.8 \\
+ministral-3:3b & up201606791 & 78 & up202006677 & 1124 & 14.3 \\
+qwen2.5-coder:0.5b & up201606791 & 62 & up202006677 & 839 & 13.5 \\
+qwen3.5:9b & up201606791 & 580 & up704342 & 7460 & 12.9 \\
+phi3:mini & up201606791 & 121 & up202006677 & 1204 & 9.9 \\
+ministral-3:8b & up201606791 & 164 & up704342 & 1554 & 9.5 \\
+nemotron-3-nano:4b & up201606791 & 274 & up202006677 & 2111 & 7.7 \\
+phi3.5:3.8b & up201606791 & 260 & up202006677 & 1182 & 4.5 \\
+deepseek-coder:1.3b & up201606791 & 2133 & up704342 & 3448 & 1.6 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Mutation score across machines}
+
+The repeated machine for this comparison is up704342. Of 24 student means compared with that machine's executions, 23 lie inside the scores already observed there (a margin of 0.01 is allowed). The comparison uses each student's mean, so three executions on one machine count as one machine. The student means outside that range are in Table~\ref{tab:gaps}. The tests column is the other student's mean unique tests, then the repeated student's. phi3:mini on up201606791 scored 0.905 in 1 execution, with 5 unique tests. The 3 executions on up704342 stayed at 0.481, with a mean of 3.7 unique tests. On the repeated machine, nemotron-3-nano:4b (0.481 to 0.914) already varies by more than 0.05 across executions, so a difference of that size on another machine stays inside the run-to-run range.
+
+\begin{table}[ht]
+\centering
+\caption{Student mean mutation scores that fall outside the range of the repeated executions.}
+\label{tab:gaps}
+\scriptsize
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Model & Other student & Score & Repeated range & Tests \\
+\midrule
+phi3:mini & up201606791 & 0.905 & 0.481--0.481 & 5 / 3.7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \section{Summary}
 
-Table~\ref{tab:summary} collects the four quantities. Suggestions and the suggestion rate answer how many equivalent mutants each model detected. True positives, false positives, and precision answer how many of those detections match the hand classification. The mutation score is the Proteum score after the model's test set ran. Tests is the number of unique inputs in that test set.
+Table~\ref{tab:summary} collects the quantities. Suggestions and the suggestion rate answer how many equivalent mutants each model detected. True positives, false positives, and precision answer how many of those detections match the hand classification. The mutation score is the Proteum score after the model's test set ran. Tests is the number of unique inputs in that test set. Each row is the unweighted mean of the executions of that model. Runs is the number of executions in the mean. One run leaves the mean equal to that execution.
 
 \begin{table}[ht]
 \centering
@@ -113,11 +182,11 @@ Table~\ref{tab:summary} collects the four quantities. Suggestions and the sugges
 From the repository root:
 
 \begin{verbatim}
-python3 analysis/factorial-models/analyze_models.py --programs programs/up704342/exec-01
+python3 analysis/factorial-models/analyze_models.py
 Rscript analysis/factorial-models/analyze_models.R
 cd analysis/factorial-models && pdflatex report.tex
 \end{verbatim}
 
-The Python script writes the CSV files in \texttt{data/}, the TikZ figures in \texttt{figures/}, and this report. The R script reads \texttt{data/model-summary.csv} and writes the same Spearman correlation.
+The default reads every \texttt{programs/up*/exec-*} directory. One student or one execution is selected with \texttt{--programs programs/<student>} or \texttt{--programs programs/<student>/exec-01}. The Python script writes \texttt{data/run-summary.csv} with one row per execution, \texttt{data/model-summary.csv} with the model means, the TikZ figures, and this report. The R script reads the model means and writes the Spearman correlation between mean unique tests and mean mutation score.
 
 \end{document}

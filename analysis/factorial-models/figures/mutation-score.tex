@@ -5,9 +5,9 @@
   bar shift=0pt,
   width=\textwidth,
   height=8.2cm,
-  ylabel={Mutation score},
-  xtick={0,1,2,3,4,5,6,7,8,9,10,11,12,13},
-  xticklabels={ministral-3:8b,nemotron-3-ultra-550b-a55b:free,nemotron-3-nano:4b,phi3.5:3.8b,qwen3.5:4b,qwen3.5:9b,deepseek-coder:1.3b,granite-code:3b,codegemma:2b,qwen2.5-coder:0.5b,phi3:mini,qwen2.5-coder:1.5b,ministral-3:3b,qwen2.5-coder:3b},
+  ylabel={Mean mutation score},
+  xtick={0,1,2,3,4,5,6,7,8,9,10,11,12,13,14},
+  xticklabels={muse-ember-1.1:free,ministral-3:8b,nemotron-3-ultra-550b-a55b:free,qwen3.5:4b,qwen3.5:9b,phi3.5:3.8b,deepseek-coder:1.3b,granite-code:3b,nemotron-3-nano:4b,codegemma:2b,qwen2.5-coder:0.5b,phi3:mini,qwen2.5-coder:1.5b,ministral-3:3b,qwen2.5-coder:3b},
   x tick label style={rotate=90, anchor=east, font=\scriptsize, inner sep=1pt, yshift=-4pt},
   y tick label style={font=\scriptsize},
   label style={font=\small},
@@ -17,7 +17,30 @@
   tick align=outside,
   clip=false,
 ]
-\addplot+[bar shift=0pt] coordinates {(0,0.928571) (1,0.919048) (2,0.914286) (3,0.914286) (4,0.914286) (5,0.914286) (6,0.771429) (7,0.771429) (8,0.633333) (9,0.633333) (10,0.480952) (11,0.480952) (12,0.247619) (13,0.242857)};
+\addplot+[
+  bar shift=0pt,
+  error bars/.cd,
+  y dir=both,
+  y explicit,
+  error bar style={thin}
+] table[x=x,y=y,y error minus=minus,y error plus=plus] {
+x y minus plus
+0 0.933333 0.000000 0.000000
+1 0.923810 0.006734 0.006734
+2 0.917461 0.002749 0.002749
+3 0.913334 0.002130 0.002130
+4 0.913096 0.002381 0.002381
+5 0.912381 0.004259 0.004259
+6 0.770477 0.002130 0.002130
+7 0.770477 0.002130 0.002130
+8 0.646666 0.227313 0.227313
+9 0.631428 0.002608 0.002608
+10 0.628571 0.003367 0.003367
+11 0.565714 0.189534 0.189534
+12 0.480952 0.000000 0.000000
+13 0.243809 0.002130 0.002130
+14 0.242857 0.000000 0.000000
+};
 \addplot[
   only marks,
   mark=none,
@@ -28,20 +51,21 @@
   every node near coord/.append style={font=\tiny, rotate=90, anchor=west, inner sep=1.5pt, yshift=5pt, fill=white, fill opacity=0.9, text opacity=1},
 ] table[x=x,y=y,meta=label] {
 x y label
-0 0.928571 {0.929}
-1 0.919048 {0.919}
-2 0.914286 {0.914}
-3 0.914286 {0.914}
-4 0.914286 {0.914}
-5 0.914286 {0.914}
-6 0.771429 {0.771}
-7 0.771429 {0.771}
-8 0.633333 {0.633}
-9 0.633333 {0.633}
-10 0.480952 {0.481}
-11 0.480952 {0.481}
-12 0.247619 {0.248}
-13 0.242857 {0.243}
+0 0.933333 {0.933}
+1 0.930544 {0.924}
+2 0.920210 {0.917}
+3 0.915463 {0.913}
+4 0.915477 {0.913}
+5 0.916640 {0.912}
+6 0.772606 {0.770}
+7 0.772606 {0.770}
+8 0.873980 {0.647}
+9 0.634036 {0.631}
+10 0.631938 {0.629}
+11 0.755248 {0.566}
+12 0.480952 {0.481}
+13 0.245939 {0.244}
+14 0.242857 {0.243}
 };
 \end{axis}
 \end{tikzpicture}
